@@ -9,7 +9,7 @@ Web estática (una sola página) con el calendario 2027 de conciertos y festival
 
 Edición: pestaña «✏️ Editar» de la propia web (guarda en este repo vía API de GitHub con un token fine-grained con permiso Contents: Read and write). Permite añadir/editar grupos, subir fotos (carpeta `img/`) y añadir conciertos o festivales. Lo añadido a mano lleva `"manual": true`.
 
-Publicación: Cloudflare Pages conectado a este repositorio (rama `main`, sin comando de build, directorio de salida `/`). Cada push a `main` se publica solo.
+Publicación: Cloudflare Pages conectado a este repositorio xs4com-MMDX/-guia-punk-2027 (rama `main`, sin comando de build, directorio de salida `/`). Cada push a `main` se publica solo.
 
 ## Actualización cada 2 días
 
