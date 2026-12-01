@@ -1,6 +1,6 @@
 # Guía de conciertos punk 2027
 
-Web publicada: https://guia-punk-2027.xs4com.workers.dev (Cloudflare Worker de assets estáticos, se despliega en cada push a main).
+Web publicada: https://guia-punk-2027.pages.dev (Cloudflare Pages; también sigue activa la copia en https://guia-punk-2027.xs4com.workers.dev). Se despliega en cada push a main.
 
 Web estática (una sola página) con el calendario 2027 de conciertos y festivales de los grupos seguidos.
 
