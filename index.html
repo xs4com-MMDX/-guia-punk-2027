@@ -131,6 +131,30 @@ footer a{color:var(--paper)}
   .date-block .d{font-size:24px}
   .pending ul{columns:1}
 }
+
+/* editor */
+.ed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);padding:16px}
+.box h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 10px;font-size:22px}
+.box label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+.box input,.box select,.box textarea{width:100%;background:#0d0d0d;color:var(--paper);border:1px solid #3a3a3a;padding:8px;font:inherit;font-size:14px}
+.box input[type=color]{height:38px;padding:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go{margin-top:14px;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:16px;background:var(--yellow);color:var(--ink);border:0;padding:9px 16px;cursor:pointer}
+.go.sec{background:transparent;color:var(--paper);border:2px solid var(--paper)}
+.go:disabled{opacity:.5}
+.msg{margin-top:10px;font-size:13px}
+.msg.ok{color:#4ade80}.msg.err{color:#f87171}
+.mlist{list-style:none;padding:0;margin:8px 0 0;font-size:13px}
+.mlist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #333;padding:6px 0}
+.mlist button{background:transparent;border:1px solid #555;color:#f87171;cursor:pointer;font-size:12px}
+.bandpick{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto;border:1px solid #3a3a3a;padding:8px}
+.bandpick label{display:inline-flex;align-items:center;gap:4px;margin:0;color:var(--paper);font-weight:400}
+.bandpick input{width:auto}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05)}
+.tag.mine{background:var(--paper);color:var(--ink)}
+.help{font-size:13px;color:#d6d1c4;line-height:1.5}
+.help code{background:#000;padding:1px 4px}
 </style>
 </head>
 <body>
@@ -146,6 +170,7 @@ footer a{color:var(--paper)}
   <button data-t="grupos">Grupos</button>
   <button data-t="fest">Festivales</button>
   <button data-t="lista">Agenda</button>
+  <button data-t="editar">✏️ Editar</button>
 </div></nav>
 
 <main class="wrap">
@@ -176,6 +201,48 @@ footer a{color:var(--paper)}
     <p class="sub">Todos los conciertos y festivales por orden de fecha.</p>
     <div id="agenda"></div>
   </section>
+
+  <section id="editar">
+    <h2>Editar la guía</h2>
+    <p class="sub">Los cambios se guardan en tu repositorio de GitHub y la web se vuelve a publicar sola en 1-2 minutos. Los grupos que añadas entran también en la búsqueda automática cada 2 días.</p>
+    <div class="box" id="authbox" style="margin-bottom:18px">
+      <h3>1 · Conexión</h3>
+      <div class="help">Hace falta un <b>token de GitHub</b> (una sola vez por navegador): GitHub → Settings → Developer settings → Fine-grained tokens → <i>Generate new token</i> → acceso solo al repositorio <code id="repoName"></code> con permiso <b>Contents: Read and write</b>. Se guarda solo en este navegador.</div>
+      <label>Token de GitHub</label><input id="tok" type="password" placeholder="github_pat_…">
+      <div class="row2"><div><label>Repositorio (usuario/repo)</label><input id="repo"></div><div><label>Rama</label><input id="branch" value="main"></div></div>
+      <button class="go" id="saveTok">Guardar conexión</button> <span class="msg" id="authMsg"></span>
+    </div>
+    <div class="ed-grid">
+      <div class="box">
+        <h3>2 · Grupo (nuevo o editar)</h3>
+        <label>Grupo</label><select id="bSel"><option value="">➕ Grupo nuevo</option></select>
+        <label>Nombre</label><input id="bName" placeholder="p. ej. Kaos Urbano">
+        <label>Procedencia / estilo</label><input id="bOrig" placeholder="Barcelona · Oi!">
+        <div class="row2"><div><label>Color</label><input id="bColor" type="color" value="#ff2d7a"></div><div><label>Web oficial</label><input id="bWeb" placeholder="https://…"></div></div>
+        <label>Nota</label><input id="bNote">
+        <label>Foto (JPG/PNG, se reduce sola)</label><input id="bPhoto" type="file" accept="image/*">
+        <label style="display:flex;gap:6px;align-items:center"><input id="bNoPhoto" type="checkbox" style="width:auto"> Quitar la foto y volver al cartel</label>
+        <button class="go" id="bSave">Guardar grupo</button> <span class="msg" id="bMsg"></span>
+      </div>
+      <div class="box">
+        <h3>3 · Concierto o festival</h3>
+        <div class="row2"><div><label>Tipo</label><select id="cType"><option value="c">Concierto</option><option value="f">Festival</option></select></div><div><label>Nombre / título</label><input id="cTitle" placeholder="Grupo + teloneros o festival"></div></div>
+        <div class="row2"><div><label>Fecha</label><input id="cDate" type="date" min="2027-01-01" max="2027-12-31"></div><div><label>Hasta (festivales)</label><input id="cEnd" type="date" min="2027-01-01" max="2027-12-31"></div></div>
+        <div class="row2"><div><label>Ciudad</label><input id="cCity"></div><div><label>Sala / recinto</label><input id="cVenue"></div></div>
+        <label>Grupos de la guía que tocan</label><div class="bandpick" id="cBands"></div>
+        <label>Otros grupos (texto)</label><input id="cOthers">
+        <div class="row2"><div><label>Precio</label><input id="cPrice"></div><div><label>Vendedor entradas</label><input id="cTL" placeholder="Ticketmaster…"></div></div>
+        <label>Enlace de entradas</label><input id="cTix" placeholder="https://…">
+        <label>Enlace de información (p. ej. el que encontraste en Google)</label><input id="cSrc" placeholder="https://…">
+        <button class="go" id="cSave">Añadir</button> <span class="msg" id="cMsg"></span>
+      </div>
+      <div class="box">
+        <h3>Añadidos por ti</h3>
+        <div class="help">La actualización automática no borra nada de esta lista.</div>
+        <ul class="mlist" id="mine"></ul>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="modal" id="modal"><div class="mbox"><div class="poster" id="mposter"></div><div class="in"><button class="close" id="mclose">CERRAR</button><div class="bname" id="mname" style="font-size:32px"></div><div class="borig" id="morig"></div><div id="mnote"></div><div id="mevents"></div></div></div></div>
@@ -184,38 +251,43 @@ footer a{color:var(--paper)}
   <div>Última actualización: <b id="upd"></b>. Datos recopilados de <span id="srcs"></span>. Las fechas pueden cambiar: confirma siempre en la venta oficial de entradas.</div>
 </footer>
 
-<script id="data" type="application/json">{"updated": "2026-12-01", "bands": [{"id": "laura-dsk", "name": "Laura Dsk", "origin": "Ex-Dskarrila · punk rock", "color": "#ff2d55", "note": "Gira conjunta «Hasta que arda todo» con No Konforme.", "web": ""}, {"id": "soziedad-alkoholika", "name": "Soziedad Alkoholika", "origin": "Vitoria-Gasteiz · crossover/thrash", "color": "#e11d48", "note": "", "web": "https://www.soziedadalkoholika.com"}, {"id": "sons-of-aguirre", "name": "Sons of Aguirre", "origin": "Madrid · rap-punk", "color": "#f59e0b", "note": "Suelen girar junto a Scila.", "web": ""}, {"id": "lendakaris-muertos", "name": "Lendakaris Muertos", "origin": "Pamplona-Iruña · punk", "color": "#22c55e", "note": "", "web": ""}, {"id": "reincidentes", "name": "Reincidentes", "origin": "Sevilla · punk rock", "color": "#ef4444", "note": "", "web": ""}, {"id": "parabellum", "name": "Parabellum", "origin": "Punk rock", "color": "#a855f7", "note": "", "web": ""}, {"id": "rat-zinger", "name": "Rat-Zinger", "origin": "Bilbao · punk", "color": "#eab308", "note": "", "web": ""}, {"id": "sex-pistols", "name": "Sex Pistols", "origin": "Londres · feat. Frank Carter", "color": "#ec4899", "note": "Su gira «Anarchy in the UK» cierra en diciembre de 2026; aún sin fechas de 2027.", "web": "https://www.sexpistolsofficial.com"}, {"id": "evaristo", "name": "Evaristo", "origin": "Ex-La Polla Records", "color": "#f97316", "note": "Gira de despedida; ha anunciado gira latinoamericana en primavera, aún sin fechas concretas.", "web": ""}, {"id": "el-drogas", "name": "El Drogas", "origin": "Ex-Barricada · Pamplona", "color": "#14b8a6", "note": "", "web": "https://www.eldrogas.com"}, {"id": "jokin-mcd", "name": "Jokin (MCD)", "origin": "Bilbao · punk", "color": "#84cc16", "note": "", "web": ""}, {"id": "non-servium", "name": "Non Servium", "origin": "Móstoles · Oi!/street punk", "color": "#dc2626", "note": "", "web": ""}, {"id": "radiocrimen", "name": "Radiocrimen", "origin": "Bilbao · punk", "color": "#64748b", "note": "Anunciaron un parón indefinido tras su gira de 2025.", "web": ""}, {"id": "narco", "name": "Narco", "origin": "Sevilla · metal-punk", "color": "#b91c1c", "note": "", "web": ""}, {"id": "rammstein", "name": "Rammstein", "origin": "Berlín · metal industrial", "color": "#9ca3af", "note": "Rammstein no tiene gira en 2027. Las fechas son de Till Lindemann (su cantante) en solitario.", "web": "https://www.till-lindemann.com"}, {"id": "kaotiko", "name": "Kaotiko", "origin": "Vitoria-Gasteiz · punk rock", "color": "#fb7185", "note": "", "web": ""}, {"id": "kaos-etiliko", "name": "Kaos Etiliko", "origin": "Álava · punk/hardcore", "color": "#f43f5e", "note": "", "web": ""}, {"id": "periferia", "name": "Periferia", "origin": "Punk rock", "color": "#06b6d4", "note": "", "web": ""}, {"id": "def-con-dos", "name": "Def Con Dos", "origin": "Madrid · rap-metal", "color": "#facc15", "note": "", "web": ""}, {"id": "boikot", "name": "Boikot", "origin": "Madrid · punk rock", "color": "#e11d48", "note": "Presentando «No les interesa» (2026).", "web": ""}, {"id": "kop", "name": "KOP", "origin": "Euskal Herria · metal-punk", "color": "#16a34a", "note": "", "web": ""}, {"id": "el-ultimo-ke-zierre", "name": "El Último Ke Zierre", "origin": "Basauri · punk", "color": "#f97316", "note": "", "web": ""}, {"id": "the-exploited", "name": "The Exploited", "origin": "Edimburgo · punk/hardcore", "color": "#ef4444", "note": "", "web": ""}, {"id": "su-ta-gar", "name": "Su Ta Gar", "origin": "Eibar · heavy metal en euskera", "color": "#d97706", "note": "", "web": "https://sutagar.com/proximos-conciertos/"}, {"id": "eh-sukarra", "name": "EH Sukarra", "origin": "Eibar · hard rock/metal", "color": "#a3e635", "note": "", "web": ""}], "concerts": [{"date": "2027-01-23", "bands": ["laura-dsk"], "title": "Laura Dsk + No Konforme", "city": "Zamora", "venue": "La Cueva del Jazz", "price": "16,50 €", "source": "https://conciertos.club/zamora/conciertos/129063-laura-dsk-no-konforme", "tickets": "", "tickets_label": ""}, {"date": "2027-01-23", "bands": ["def-con-dos"], "title": "Def Con Dos + The Kraven + Pandemoldium", "city": "Donostia", "venue": "Intxaurrondo Kultur Etxea", "price": "21 € / 25 € taquilla", "source": "https://conciertos.club/gipuzkoa-san-sebastian-donostia/conciertos/127961-def-con-dos-the-kraven-pandemoldium", "tickets": "", "tickets_label": ""}, {"date": "2027-01-29", "bands": ["periferia"], "title": "Periferia", "city": "Barcelona", "venue": "Razzmatazz 2", "price": "15 €", "source": "https://conciertos.club/artistas/periferia", "tickets": "", "tickets_label": ""}, {"date": "2027-02-13", "bands": ["the-exploited"], "title": "The Exploited", "city": "Berlín (Alemania)", "venue": "Astra Kulturhaus", "price": "desde 51,30 €", "source": "https://feverup.com/music/de/artist/84b08f47-the-exploited", "tickets": "https://feverup.com/music/de/artist/84b08f47-the-exploited", "tickets_label": "Fever"}, {"date": "2027-02-19", "bands": ["def-con-dos"], "title": "Def Con Dos", "city": "León", "venue": "Espacio Vías", "price": "24,86 €", "source": "https://conciertos.club/leon/conciertos/129024-def-con-dos", "tickets": "https://www.musikaze.net", "tickets_label": "Musikaze"}, {"date": "2027-02-20", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Zaragoza", "venue": "Teatro de las Esquinas", "price": "", "source": "https://conciertos.club/zaragoza/conciertos/130632-lendakaris-muertos", "tickets": "", "tickets_label": ""}, {"date": "2027-02-26", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Burgos", "venue": "Sala Andén 56", "price": "24,20 €", "source": "https://www.laganzua.net/conciertos/lendakaris-muertos-burgos-1017379", "tickets": "https://www.entradas.com/event/lendakaris-muertos-sala-anden-56-22167243/", "tickets_label": "Entradas.com"}, {"date": "2027-02-27", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos + banda invitada", "city": "Bilbao", "venue": "Santana 27", "price": "22 € / 27 € taquilla", "source": "https://conciertos.club/bilbao-bizkaia/conciertos/127985-lendakaris-muertos", "tickets": "https://www.codetickets.com", "tickets_label": "Codetickets"}, {"date": "2027-03-06", "bands": ["kop"], "title": "KOP", "city": "Villava (Navarra)", "venue": "Sala Totem", "price": "", "source": "https://conciertos.club/artistas/kop", "tickets": "", "tickets_label": ""}, {"date": "2027-03-13", "bands": ["sons-of-aguirre"], "title": "Sons of Aguirre + Scila", "city": "Zaragoza", "venue": "Oasis Club Teatro", "price": "", "source": "https://conciertos.club/zaragoza/conciertos/130635-sons-of-aguirre-scila", "tickets": "", "tickets_label": ""}, {"date": "2027-03-19", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Pamplona-Iruña", "venue": "Zentral", "price": "", "source": "https://conciertos.club/navarra-pamplona-iruna/conciertos/128433-lendakaris-muertos", "tickets": "https://www.musikaze.net", "tickets_label": "Musikaze"}, {"date": "2027-03-20", "bands": ["sons-of-aguirre"], "title": "Sons of Aguirre + Scila", "city": "Madrid", "venue": "La Riviera", "price": "22 €", "source": "https://conciertos.club/madrid/conciertos/129590-sons-of-aguirre-scila", "tickets": "https://www.enterticket.es", "tickets_label": "Enterticket"}, {"date": "2027-04-02", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Murcia", "venue": "Garaje Beat Club", "price": "22 € / 27 € taquilla", "source": "https://conciertos.club/murcia/conciertos/129662-lendakaris-muertos", "tickets": "https://www.compralaentrada.com", "tickets_label": "Compralaentrada"}, {"date": "2027-05-14", "bands": ["def-con-dos"], "title": "Def Con Dos", "city": "Granada", "venue": "El Tren", "price": "", "source": "https://conciertos.club/artistas/def-con-dos", "tickets": "", "tickets_label": ""}, {"date": "2027-11-05", "bands": ["rammstein"], "title": "Till Lindemann (voz de Rammstein) · World Tour 2027", "city": "Madrid", "venue": "La Riviera", "price": "", "source": "https://www.till-lindemann.com", "tickets": "https://www.madnesslive.es/es/conciertos-en-madrid/2077-comprar-entrada-till-lindemann-madrid.html", "tickets_label": "Madness Live"}, {"date": "2027-11-09", "bands": ["rammstein"], "title": "Till Lindemann (voz de Rammstein) · World Tour 2027", "city": "Barcelona", "venue": "Razzmatazz", "price": "", "source": "https://www.till-lindemann.com", "tickets": "http://www.madnesslive.es/es/conciertos-en-barcelona/2078-comprar-entrada-till-lindemann-barcelona.html", "tickets_label": "Madness Live"}], "festivals": [{"id": "radikal-fest", "name": "Radikal Fest", "start": "2027-01-29", "end": "2027-01-29", "city": "Salt (Girona)", "venue": "Sala La Mirona", "price": "", "bands": ["soziedad-alkoholika", "kop"], "others": "Kaos Urbano, Último Rekurso", "source": "https://soziedadalkoholika.com/conciertos/radikal-fest-salt-girona/", "tickets": "https://tienda.soziedadalkoholika.com/entradas/#radikal-fest", "tickets_label": "Tienda oficial S.A."}, {"id": "gazpatxo", "name": "Gazpatxo Rock Festival", "start": "2027-02-20", "end": "2027-02-20", "city": "Ayora (Valencia)", "venue": "Recinto de Carnavales", "price": "desde 33 €", "bands": ["reincidentes", "soziedad-alkoholika", "narco", "kop", "kaotiko"], "others": "Manifa, Deaf Devils, MOMO, Combo Calada", "source": "https://www.laganzua.net/festivales/gazpatxo-rock-festival-2027-ayora-1017335", "tickets": "https://www.taquilla.com/entradas/gazpatxo-rock", "tickets_label": "Taquilla.com"}, {"id": "vina-rock", "name": "Viña Rock (30 aniversario)", "start": "2027-04-29", "end": "2027-05-01", "city": "Villarrobledo (Albacete)", "venue": "Recinto Viña Rock", "price": "abonos desde 30 € (preventa)", "bands": [], "others": "Hard GZ, Dubioza Kolektiv, Rulo y la Contrabanda, Mägo de Oz, Mala Rodríguez… (55 grupos anunciados)", "source": "https://www.laganzua.net/festivales/festival-vina-rock-2027-villarrobledo-1018092", "tickets": "", "tickets_label": ""}, {"id": "extremusika", "name": "Extremúsika", "start": "2027-04-29", "end": "2027-05-01", "city": "Cáceres", "venue": "Recinto Hípico", "price": "", "bands": ["soziedad-alkoholika", "boikot", "laura-dsk"], "others": "La Pegatina, Saratoga, Sôber, Kaos Urbano, La Gripe y Tú, Sínkope, Metrika… (día de cada grupo por confirmar)", "source": "https://soziedadalkoholika.com/conciertos/extremusika-caceres/", "tickets": "https://tienda.soziedadalkoholika.com/entradas/#extremusika", "tickets_label": "Tienda oficial S.A."}, {"id": "bilbo-n-roll", "name": "Bilbo'N'Roll Festival", "start": "2027-05-21", "end": "2027-05-21", "city": "Barakaldo (Bizkaia)", "venue": "Bizkaia Arena - BEC", "price": "", "bands": [], "others": "The Interrupters, Reconstruction Tour, Haywire…", "source": "https://www.laganzua.net/festivales/bilbo-n-roll-festival-2027-bilbao-1017632", "tickets": "", "tickets_label": ""}, {"id": "barna-n-roll", "name": "Barna'N'Roll Festival", "start": "2027-05-22", "end": "2027-05-22", "city": "Barcelona", "venue": "Poble Espanyol", "price": "", "bands": [], "others": "The Interrupters, Reconstruction Tour, Haywire…", "source": "https://www.laganzua.net/festivales/barna-n-roll-festival-2027-barcelona-1017634", "tickets": "", "tickets_label": ""}, {"id": "z-live", "name": "Z! Live Rock Fest", "start": "2027-06-11", "end": "2027-06-13", "city": "Zamora", "venue": "Recinto ferial IFEZA", "price": "", "bands": [], "others": "Edguy, Stratovarius, Primordial (primer avance)", "source": "https://www.dodmagazine.es/festivales/", "tickets": "", "tickets_label": ""}, {"id": "azkena", "name": "Azkena Rock Festival (25 aniversario)", "start": "2027-06-17", "end": "2027-06-19", "city": "Vitoria-Gasteiz", "venue": "Mendizabala", "price": "", "bands": [], "others": "Bad Religion, Patti Smith, Marilyn Manson, Slash, Wilco, Billy Talent…", "source": "https://www.laganzua.net/noticias/32740-azkena-rock-2027-patti-smith-bad-religion-marilyn-manson-slash-y-wilco-en-su-25-aniversario", "tickets": "https://feverup.com/m/665023", "tickets_label": "Fever"}, {"id": "vintoro", "name": "Festival VinToro", "start": "2027-06-17", "end": "2027-06-20", "city": "Toro (Zamora)", "venue": "", "price": "", "bands": [], "others": "Cartel por anunciar", "source": "https://www.dodmagazine.es/festivales/", "tickets": "", "tickets_label": ""}, {"id": "resurrection", "name": "Resurrection Fest", "start": "2027-06-30", "end": "2027-07-03", "city": "Viveiro (Lugo)", "venue": "Recinto Resurrection Fest", "price": "", "bands": [], "others": "Mötley Crüe, Evanescence, Parkway Drive, Lorna Shore, Helloween… (72 bandas anunciadas)", "source": "https://www.dodmagazine.es/confirmaciones-resurrection-fest-2027/", "tickets": "https://www.resurrectionfest.es", "tickets_label": "Web oficial"}, {"id": "rockfest-bcn", "name": "Rock Fest Barcelona", "start": "2027-07-01", "end": "2027-07-04", "city": "Barcelona", "venue": "", "price": "", "bands": [], "others": "Cartel por anunciar", "source": "https://www.frontstagefestivals.com/festival/rock-fest-barcelona-2027", "tickets": "", "tickets_label": ""}, {"id": "rock-imperium", "name": "Rock Imperium Festival", "start": "2027-07-03", "end": "2027-07-05", "city": "Cartagena (Murcia)", "venue": "", "price": "", "bands": [], "others": "Cartel por anunciar", "source": "https://www.dodmagazine.es/festivales/", "tickets": "", "tickets_label": ""}], "pending_festivals": ["Aupa Lumbreiras!! (Villena)", "The Juergas Rock (Adra)", "Pirata Rock (Gandia)", "Pirata Madrid (Rivas)", "Pintor Rock (Reus)", "Derrame Rock (Adra)", "Galleta Rock (Aguilar de Campoo)"], "sources": [{"name": "webs oficiales de los grupos", "url": "https://www.soziedadalkoholika.com"}, {"name": "La Ganzúa", "url": "https://www.laganzua.net/conciertos/espana/2027"}, {"name": "Conciertos.club", "url": "https://conciertos.club/"}, {"name": "DOD Magazine – Festivales", "url": "https://www.dodmagazine.es/festivales/"}, {"name": "Fever", "url": "https://feverup.com/"}]}</script>
+<script id="data" type="application/json">{"updated": "2026-12-01", "bands": [{"id": "laura-dsk", "name": "Laura Dsk", "origin": "Ex-Dskarrila · punk rock", "color": "#ff2d55", "note": "Gira conjunta «Hasta que arda todo» con No Konforme.", "web": "", "photo": ""}, {"id": "soziedad-alkoholika", "name": "Soziedad Alkoholika", "origin": "Vitoria-Gasteiz · crossover/thrash", "color": "#e11d48", "note": "", "web": "https://www.soziedadalkoholika.com", "photo": ""}, {"id": "sons-of-aguirre", "name": "Sons of Aguirre", "origin": "Madrid · rap-punk", "color": "#f59e0b", "note": "Suelen girar junto a Scila.", "web": "", "photo": ""}, {"id": "lendakaris-muertos", "name": "Lendakaris Muertos", "origin": "Pamplona-Iruña · punk", "color": "#22c55e", "note": "", "web": "", "photo": ""}, {"id": "reincidentes", "name": "Reincidentes", "origin": "Sevilla · punk rock", "color": "#ef4444", "note": "", "web": "", "photo": ""}, {"id": "parabellum", "name": "Parabellum", "origin": "Punk rock", "color": "#a855f7", "note": "", "web": "", "photo": ""}, {"id": "rat-zinger", "name": "Rat-Zinger", "origin": "Bilbao · punk", "color": "#eab308", "note": "", "web": "", "photo": ""}, {"id": "sex-pistols", "name": "Sex Pistols", "origin": "Londres · feat. Frank Carter", "color": "#ec4899", "note": "Su gira «Anarchy in the UK» cierra en diciembre de 2026; aún sin fechas de 2027.", "web": "https://www.sexpistolsofficial.com", "photo": ""}, {"id": "evaristo", "name": "Evaristo", "origin": "Ex-La Polla Records", "color": "#f97316", "note": "Gira de despedida; ha anunciado gira latinoamericana en primavera, aún sin fechas concretas.", "web": "", "photo": ""}, {"id": "el-drogas", "name": "El Drogas", "origin": "Ex-Barricada · Pamplona", "color": "#14b8a6", "note": "", "web": "https://www.eldrogas.com", "photo": ""}, {"id": "jokin-mcd", "name": "Jokin (MCD)", "origin": "Bilbao · punk", "color": "#84cc16", "note": "", "web": "", "photo": ""}, {"id": "non-servium", "name": "Non Servium", "origin": "Móstoles · Oi!/street punk", "color": "#dc2626", "note": "", "web": "", "photo": ""}, {"id": "radiocrimen", "name": "Radiocrimen", "origin": "Bilbao · punk", "color": "#64748b", "note": "Anunciaron un parón indefinido tras su gira de 2025.", "web": "", "photo": ""}, {"id": "narco", "name": "Narco", "origin": "Sevilla · metal-punk", "color": "#b91c1c", "note": "", "web": "", "photo": ""}, {"id": "rammstein", "name": "Rammstein", "origin": "Berlín · metal industrial", "color": "#9ca3af", "note": "Rammstein no tiene gira en 2027. Las fechas son de Till Lindemann (su cantante) en solitario.", "web": "https://www.till-lindemann.com", "photo": ""}, {"id": "kaotiko", "name": "Kaotiko", "origin": "Vitoria-Gasteiz · punk rock", "color": "#fb7185", "note": "", "web": "", "photo": ""}, {"id": "kaos-etiliko", "name": "Kaos Etiliko", "origin": "Álava · punk/hardcore", "color": "#f43f5e", "note": "", "web": "", "photo": ""}, {"id": "periferia", "name": "Periferia", "origin": "Punk rock", "color": "#06b6d4", "note": "", "web": "", "photo": ""}, {"id": "def-con-dos", "name": "Def Con Dos", "origin": "Madrid · rap-metal", "color": "#facc15", "note": "", "web": "", "photo": ""}, {"id": "boikot", "name": "Boikot", "origin": "Madrid · punk rock", "color": "#e11d48", "note": "Presentando «No les interesa» (2026).", "web": "", "photo": ""}, {"id": "kop", "name": "KOP", "origin": "Euskal Herria · metal-punk", "color": "#16a34a", "note": "", "web": "", "photo": ""}, {"id": "el-ultimo-ke-zierre", "name": "El Último Ke Zierre", "origin": "Basauri · punk", "color": "#f97316", "note": "", "web": "", "photo": ""}, {"id": "the-exploited", "name": "The Exploited", "origin": "Edimburgo · punk/hardcore", "color": "#ef4444", "note": "", "web": "", "photo": ""}, {"id": "su-ta-gar", "name": "Su Ta Gar", "origin": "Eibar · heavy metal en euskera", "color": "#d97706", "note": "", "web": "https://sutagar.com/proximos-conciertos/", "photo": ""}, {"id": "eh-sukarra", "name": "EH Sukarra", "origin": "Eibar · hard rock/metal", "color": "#a3e635", "note": "", "web": "", "photo": ""}], "concerts": [{"date": "2027-01-23", "bands": ["laura-dsk"], "title": "Laura Dsk + No Konforme", "city": "Zamora", "venue": "La Cueva del Jazz", "price": "16,50 €", "source": "https://conciertos.club/zamora/conciertos/129063-laura-dsk-no-konforme", "tickets": "", "tickets_label": ""}, {"date": "2027-01-23", "bands": ["def-con-dos"], "title": "Def Con Dos + The Kraven + Pandemoldium", "city": "Donostia", "venue": "Intxaurrondo Kultur Etxea", "price": "21 € / 25 € taquilla", "source": "https://conciertos.club/gipuzkoa-san-sebastian-donostia/conciertos/127961-def-con-dos-the-kraven-pandemoldium", "tickets": "", "tickets_label": ""}, {"date": "2027-01-29", "bands": ["periferia"], "title": "Periferia", "city": "Barcelona", "venue": "Razzmatazz 2", "price": "15 €", "source": "https://conciertos.club/artistas/periferia", "tickets": "", "tickets_label": ""}, {"date": "2027-02-13", "bands": ["the-exploited"], "title": "The Exploited", "city": "Berlín (Alemania)", "venue": "Astra Kulturhaus", "price": "desde 51,30 €", "source": "https://feverup.com/music/de/artist/84b08f47-the-exploited", "tickets": "https://feverup.com/music/de/artist/84b08f47-the-exploited", "tickets_label": "Fever"}, {"date": "2027-02-19", "bands": ["def-con-dos"], "title": "Def Con Dos", "city": "León", "venue": "Espacio Vías", "price": "24,86 €", "source": "https://conciertos.club/leon/conciertos/129024-def-con-dos", "tickets": "https://www.musikaze.net", "tickets_label": "Musikaze"}, {"date": "2027-02-20", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Zaragoza", "venue": "Teatro de las Esquinas", "price": "", "source": "https://conciertos.club/zaragoza/conciertos/130632-lendakaris-muertos", "tickets": "", "tickets_label": ""}, {"date": "2027-02-26", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Burgos", "venue": "Sala Andén 56", "price": "24,20 €", "source": "https://www.laganzua.net/conciertos/lendakaris-muertos-burgos-1017379", "tickets": "https://www.entradas.com/event/lendakaris-muertos-sala-anden-56-22167243/", "tickets_label": "Entradas.com"}, {"date": "2027-02-27", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos + banda invitada", "city": "Bilbao", "venue": "Santana 27", "price": "22 € / 27 € taquilla", "source": "https://conciertos.club/bilbao-bizkaia/conciertos/127985-lendakaris-muertos", "tickets": "https://www.codetickets.com", "tickets_label": "Codetickets"}, {"date": "2027-03-06", "bands": ["kop"], "title": "KOP", "city": "Villava (Navarra)", "venue": "Sala Totem", "price": "", "source": "https://conciertos.club/artistas/kop", "tickets": "", "tickets_label": ""}, {"date": "2027-03-13", "bands": ["sons-of-aguirre"], "title": "Sons of Aguirre + Scila", "city": "Zaragoza", "venue": "Oasis Club Teatro", "price": "", "source": "https://conciertos.club/zaragoza/conciertos/130635-sons-of-aguirre-scila", "tickets": "", "tickets_label": ""}, {"date": "2027-03-19", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Pamplona-Iruña", "venue": "Zentral", "price": "", "source": "https://conciertos.club/navarra-pamplona-iruna/conciertos/128433-lendakaris-muertos", "tickets": "https://www.musikaze.net", "tickets_label": "Musikaze"}, {"date": "2027-03-20", "bands": ["sons-of-aguirre"], "title": "Sons of Aguirre + Scila", "city": "Madrid", "venue": "La Riviera", "price": "22 €", "source": "https://conciertos.club/madrid/conciertos/129590-sons-of-aguirre-scila", "tickets": "https://www.enterticket.es", "tickets_label": "Enterticket"}, {"date": "2027-04-02", "bands": ["lendakaris-muertos"], "title": "Lendakaris Muertos", "city": "Murcia", "venue": "Garaje Beat Club", "price": "22 € / 27 € taquilla", "source": "https://conciertos.club/murcia/conciertos/129662-lendakaris-muertos", "tickets": "https://www.compralaentrada.com", "tickets_label": "Compralaentrada"}, {"date": "2027-05-14", "bands": ["def-con-dos"], "title": "Def Con Dos", "city": "Granada", "venue": "El Tren", "price": "", "source": "https://conciertos.club/artistas/def-con-dos", "tickets": "", "tickets_label": ""}, {"date": "2027-11-05", "bands": ["rammstein"], "title": "Till Lindemann (voz de Rammstein) · World Tour 2027", "city": "Madrid", "venue": "La Riviera", "price": "", "source": "https://www.till-lindemann.com", "tickets": "https://www.madnesslive.es/es/conciertos-en-madrid/2077-comprar-entrada-till-lindemann-madrid.html", "tickets_label": "Madness Live"}, {"date": "2027-11-09", "bands": ["rammstein"], "title": "Till Lindemann (voz de Rammstein) · World Tour 2027", "city": "Barcelona", "venue": "Razzmatazz", "price": "", "source": "https://www.till-lindemann.com", "tickets": "http://www.madnesslive.es/es/conciertos-en-barcelona/2078-comprar-entrada-till-lindemann-barcelona.html", "tickets_label": "Madness Live"}], "festivals": [{"id": "radikal-fest", "name": "Radikal Fest", "start": "2027-01-29", "end": "2027-01-29", "city": "Salt (Girona)", "venue": "Sala La Mirona", "price": "", "bands": ["soziedad-alkoholika", "kop"], "others": "Kaos Urbano, Último Rekurso", "source": "https://soziedadalkoholika.com/conciertos/radikal-fest-salt-girona/", "tickets": "https://tienda.soziedadalkoholika.com/entradas/#radikal-fest", "tickets_label": "Tienda oficial S.A."}, {"id": "aupa-presentacion", "name": "Aúpa Lumbreiras!! – Fiesta de presentación", "start": "2027-01-30", "end": "2027-01-31", "city": "Villena (Alicante)", "venue": "Plaza de Toros Cubierta", "price": "desde 29 €", "bands": ["boikot"], "others": "", "source": "https://www.taquilla.com/entradas/boikot?t10cityorder=Villena", "tickets": "https://www.taquilla.com/entradas/boikot?t10cityorder=Villena", "tickets_label": "Taquilla.com", "manual": true}, {"id": "gazpatxo", "name": "Gazpatxo Rock Festival", "start": "2027-02-20", "end": "2027-02-20", "city": "Ayora (Valencia)", "venue": "Recinto de Carnavales", "price": "desde 33 €", "bands": ["reincidentes", "soziedad-alkoholika", "narco", "kop", "kaotiko"], "others": "Manifa, Deaf Devils, MOMO, Combo Calada", "source": "https://www.laganzua.net/festivales/gazpatxo-rock-festival-2027-ayora-1017335", "tickets": "https://www.taquilla.com/entradas/gazpatxo-rock", "tickets_label": "Taquilla.com"}, {"id": "vina-rock", "name": "Viña Rock (30 aniversario)", "start": "2027-04-29", "end": "2027-05-01", "city": "Villarrobledo (Albacete)", "venue": "Recinto Viña Rock", "price": "abonos desde 30 € (preventa)", "bands": [], "others": "Hard GZ, Dubioza Kolektiv, Rulo y la Contrabanda, Mägo de Oz, Mala Rodríguez… (55 grupos anunciados)", "source": "https://www.laganzua.net/festivales/festival-vina-rock-2027-villarrobledo-1018092", "tickets": "", "tickets_label": ""}, {"id": "extremusika", "name": "Extremúsika", "start": "2027-04-29", "end": "2027-05-01", "city": "Cáceres", "venue": "Recinto Hípico", "price": "", "bands": ["soziedad-alkoholika", "boikot", "laura-dsk"], "others": "La Pegatina, Saratoga, Sôber, Kaos Urbano, La Gripe y Tú, Sínkope, Metrika… (día de cada grupo por confirmar)", "source": "https://soziedadalkoholika.com/conciertos/extremusika-caceres/", "tickets": "https://tienda.soziedadalkoholika.com/entradas/#extremusika", "tickets_label": "Tienda oficial S.A."}, {"id": "bilbo-n-roll", "name": "Bilbo'N'Roll Festival", "start": "2027-05-21", "end": "2027-05-21", "city": "Barakaldo (Bizkaia)", "venue": "Bizkaia Arena - BEC", "price": "", "bands": [], "others": "The Interrupters, Reconstruction Tour, Haywire…", "source": "https://www.laganzua.net/festivales/bilbo-n-roll-festival-2027-bilbao-1017632", "tickets": "", "tickets_label": ""}, {"id": "barna-n-roll", "name": "Barna'N'Roll Festival", "start": "2027-05-22", "end": "2027-05-22", "city": "Barcelona", "venue": "Poble Espanyol", "price": "", "bands": [], "others": "The Interrupters, Reconstruction Tour, Haywire…", "source": "https://www.laganzua.net/festivales/barna-n-roll-festival-2027-barcelona-1017634", "tickets": "", "tickets_label": ""}, {"id": "z-live", "name": "Z! Live Rock Fest", "start": "2027-06-11", "end": "2027-06-13", "city": "Zamora", "venue": "Recinto ferial IFEZA", "price": "", "bands": [], "others": "Edguy, Stratovarius, Primordial (primer avance)", "source": "https://www.dodmagazine.es/festivales/", "tickets": "", "tickets_label": ""}, {"id": "azkena", "name": "Azkena Rock Festival (25 aniversario)", "start": "2027-06-17", "end": "2027-06-19", "city": "Vitoria-Gasteiz", "venue": "Mendizabala", "price": "", "bands": [], "others": "Bad Religion, Patti Smith, Marilyn Manson, Slash, Wilco, Billy Talent…", "source": "https://www.laganzua.net/noticias/32740-azkena-rock-2027-patti-smith-bad-religion-marilyn-manson-slash-y-wilco-en-su-25-aniversario", "tickets": "https://feverup.com/m/665023", "tickets_label": "Fever"}, {"id": "vintoro", "name": "Festival VinToro", "start": "2027-06-17", "end": "2027-06-20", "city": "Toro (Zamora)", "venue": "", "price": "", "bands": [], "others": "Cartel por anunciar", "source": "https://www.dodmagazine.es/festivales/", "tickets": "", "tickets_label": ""}, {"id": "resurrection", "name": "Resurrection Fest", "start": "2027-06-30", "end": "2027-07-03", "city": "Viveiro (Lugo)", "venue": "Recinto Resurrection Fest", "price": "", "bands": [], "others": "Mötley Crüe, Evanescence, Parkway Drive, Lorna Shore, Helloween… (72 bandas anunciadas)", "source": "https://www.dodmagazine.es/confirmaciones-resurrection-fest-2027/", "tickets": "https://www.resurrectionfest.es", "tickets_label": "Web oficial"}, {"id": "rockfest-bcn", "name": "Rock Fest Barcelona", "start": "2027-07-01", "end": "2027-07-04", "city": "Barcelona", "venue": "", "price": "", "bands": [], "others": "Cartel por anunciar", "source": "https://www.frontstagefestivals.com/festival/rock-fest-barcelona-2027", "tickets": "", "tickets_label": ""}, {"id": "rock-imperium", "name": "Rock Imperium Festival", "start": "2027-07-03", "end": "2027-07-05", "city": "Cartagena (Murcia)", "venue": "", "price": "", "bands": [], "others": "Cartel por anunciar", "source": "https://www.dodmagazine.es/festivales/", "tickets": "", "tickets_label": ""}, {"id": "aupa-lumbreiras", "name": "Aúpa Lumbreiras!! Festival 2027", "start": "2027-08-19", "end": "2027-08-21", "city": "Villena (Alicante)", "venue": "Polideportivo Municipal", "price": "", "bands": [], "others": "Cartel por anunciar", "source": "", "tickets": "", "tickets_label": "", "manual": true}], "pending_festivals": ["The Juergas Rock (Adra)", "Pirata Rock (Gandia)", "Pirata Madrid (Rivas)", "Pintor Rock (Reus)", "Derrame Rock (Adra)", "Galleta Rock (Aguilar de Campoo)"], "sources": [{"name": "webs oficiales de los grupos", "url": "https://www.soziedadalkoholika.com"}, {"name": "La Ganzúa", "url": "https://www.laganzua.net/conciertos/espana/2027"}, {"name": "Conciertos.club", "url": "https://conciertos.club/"}, {"name": "DOD Magazine – Festivales", "url": "https://www.dodmagazine.es/festivales/"}, {"name": "Fever", "url": "https://feverup.com/"}]}</script>
 <script>
-const D = JSON.parse(document.getElementById('data').textContent);
+const DEFAULT_REPO = 'xs4com-MMDX/guia-punk-2027';
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MESC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const B = Object.fromEntries(D.bands.map(b=>[b.id,b]));
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pd = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
 const key = dt => dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const store = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
 
-// ---- build unified event list
-const events = [];
-D.concerts.forEach(c=>events.push({type:'c',date:c.date,end:c.date,bands:c.bands,title:c.title,city:c.city,venue:c.venue,price:c.price,source:c.source,tickets:c.tickets,tl:c.tickets_label}));
-D.festivals.forEach(f=>events.push({type:'f',date:f.start,end:f.end,bands:f.bands,title:f.name,city:f.city,venue:f.venue,price:f.price,source:f.source,others:f.others,tickets:f.tickets,tl:f.tickets_label}));
-events.sort((a,b)=>a.date.localeCompare(b.date));
-const byDay = {};
-events.forEach(e=>{ for(let d=pd(e.date); d<=pd(e.end); d.setDate(d.getDate()+1)){ (byDay[key(d)] ||= []).push(e);} });
+let D, B, events, byDay, filter=null, sel=null;
 const bandEvents = id => events.filter(e=>e.bands.includes(id));
 
-// ---- poster generator (original graphic per band, no photos)
+function index(){
+  B = Object.fromEntries(D.bands.map(b=>[b.id,b]));
+  events=[];
+  D.concerts.forEach(c=>events.push({type:'c',date:c.date,end:c.date,bands:c.bands.filter(id=>B[id]),title:c.title,city:c.city,venue:c.venue,price:c.price,source:c.source,tickets:c.tickets,tl:c.tickets_label,others:c.others,manual:c.manual}));
+  D.festivals.forEach(f=>events.push({type:'f',date:f.start,end:f.end,bands:f.bands.filter(id=>B[id]),title:f.name,city:f.city,venue:f.venue,price:f.price,source:f.source,others:f.others,tickets:f.tickets,tl:f.tickets_label,manual:f.manual}));
+  events.sort((a,b)=>a.date.localeCompare(b.date));
+  byDay={};
+  events.forEach(e=>{ for(let d=pd(e.date); d<=pd(e.end); d.setDate(d.getDate()+1)){ (byDay[key(d)] ||= []).push(e);} });
+}
+
+// ---- poster: user photo if any, otherwise original graphic
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
 function poster(b, wide){
+  if(b.photo) return `<img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy">`;
   const h=hash(b.id), r=n=>((h>>>(n*3))%1000)/1000;
-  const W=400, H= wide?175:300, c=b.color;
+  const W=400, H= wide?175:300, c=b.color||'#ff2d7a';
   const words=b.name.toUpperCase().split(' ');
-  const rot=(r(1)*8-4).toFixed(1);
-  const style=Math.floor(r(2)*3);
+  const rot=(r(1)*8-4).toFixed(1), style=Math.floor(r(2)*3);
   const lines = words.length>2 ? [words.slice(0,Math.ceil(words.length/2)).join(' '), words.slice(Math.ceil(words.length/2)).join(' ')] : words;
   const maxLen=Math.max(...lines.map(l=>l.length));
   const fs=Math.min(wide?70:96, (W*1.55)/Math.max(maxLen,3), (H*0.78)/lines.length);
-  const pid='p'+h;
+  const pid='p'+h+(wide?'w':'');
   let bg='';
   if(style===0) bg=`<pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="${2+r(3)*2.2}" fill="#000" opacity=".35"/></pattern><rect width="${W}" height="${H}" fill="${c}"/><rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
   else if(style===1) bg=`<pattern id="${pid}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(${30+r(4)*60})"><rect width="8" height="16" fill="#000" opacity=".28"/></pattern><rect width="${W}" height="${H}" fill="${c}"/><rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
@@ -223,7 +295,7 @@ function poster(b, wide){
   const tx=lines.map((l,i)=>`<text x="${W/2}" y="${H/2 + (i-(lines.length-1)/2)*fs*0.92 + fs*0.34}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${fs.toFixed(0)}" fill="#f2eee3" stroke="#000" stroke-width="3" paint-order="stroke" letter-spacing="1">${esc(l)}</text>`).join('');
   const tape=`<rect x="${W*0.08}" y="-6" width="70" height="22" fill="#f2eee3" opacity=".75" transform="rotate(-8 ${W*0.08} 0)"/><rect x="${W*0.78}" y="${H-14}" width="70" height="22" fill="#f2eee3" opacity=".75" transform="rotate(-6 ${W*0.78} ${H})"/>`;
   const star=`<text x="${W-18}" y="30" text-anchor="end" font-family="Special Elite,monospace" font-size="15" fill="#fff" opacity=".9">Ⓐ 2027</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cartel de ${esc(b.name)}"><defs></defs>${bg}<g transform="rotate(${rot} ${W/2} ${H/2})">${tx}</g>${tape}${star}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cartel de ${esc(b.name)}">${bg}<g transform="rotate(${rot} ${W/2} ${H/2})">${tx}</g>${tape}${star}</svg>`;
 }
 
 function fmt(e){
@@ -232,61 +304,39 @@ function fmt(e){
   return a.getMonth()===b.getMonth() ? `del ${a.getDate()} al ${b.getDate()} de ${MES[a.getMonth()]}` : `del ${a.getDate()} de ${MES[a.getMonth()]} al ${b.getDate()} de ${MES[b.getMonth()]}`;
 }
 function links(e){
-  const buy = e.tickets ? `<a class="btn buy" href="${esc(e.tickets)}" target="_blank" rel="noopener">🎟 Entradas · ${esc(e.tl)}</a>` : '';
-  return `<div class="links">${buy}<a class="btn info" href="${esc(e.source)}" target="_blank" rel="noopener">${e.tickets?'Info':'Info y entradas'} ↗</a></div>`;
+  const buy = e.tickets ? `<a class="btn buy" href="${esc(e.tickets)}" target="_blank" rel="noopener">🎟 Entradas${e.tl?' · '+esc(e.tl):''}</a>` : '';
+  const info = e.source ? `<a class="btn info" href="${esc(e.source)}" target="_blank" rel="noopener">${e.tickets?'Info':'Info y entradas'} ↗</a>` : '';
+  return (buy||info) ? `<div class="links">${buy}${info}</div>` : '';
 }
 function evRow(e){
   const a=pd(e.date);
   const tags = e.bands.map(id=>`<span class="tag band" style="background:${B[id].color}">${esc(B[id].name)}</span>`).join('');
   return `<div class="ev"><div class="date-block ${e.type==='f'?'f':''}"><span class="d">${a.getDate()}</span><span class="m">${MESC[a.getMonth()]}</span></div>
-  <div>${e.type==='f'?'<span class="tag fest">FESTIVAL</span>':''}<span class="t">${esc(e.title)}</span>
+  <div>${e.type==='f'?'<span class="tag fest">FESTIVAL</span>':''}${e.manual?'<span class="tag mine">AÑADIDO POR TI</span>':''}<span class="t">${esc(e.title)}</span>
   <div class="meta">${esc(fmt(e))} · ${esc(e.city)}${e.venue?' · '+esc(e.venue):''}${e.price?' · '+esc(e.price):''}</div>
   ${tags?`<div style="margin-top:6px">${tags}</div>`:''}
-  ${e.others?`<div class="meta">También: ${esc(e.others)}</div>`:''}
+  ${e.others?`<div class="meta">${e.bands.length?'También: ':''}${esc(e.others)}</div>`:''}
   ${links(e)}</div></div>`;
 }
 
-// ---- stats
-const withDates = D.bands.filter(b=>bandEvents(b.id).length).length;
-document.getElementById('stats').innerHTML =
-  `<span class="stat"><b>${D.concerts.length}</b>conciertos</span><span class="stat"><b>${D.festivals.length}</b>festivales</span><span class="stat"><b>${withDates}/${D.bands.length}</b>grupos con fechas</span>`;
-document.getElementById('upd').textContent = pd(D.updated).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('srcs').innerHTML = D.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(', ');
-
-// ---- tabs
-document.querySelectorAll('nav.tabs button').forEach(btn=>btn.onclick=()=>{
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b===btn));
-  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===btn.dataset.t));
-  window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
-});
-
-// ---- filters
-let filter = null;
-const chipsEl=document.getElementById('chips');
-function renderChips(){
-  const list=[{id:null,name:'Todos'}, {id:'__fest',name:'Solo festivales'}, ...D.bands.filter(b=>bandEvents(b.id).length)];
-  chipsEl.innerHTML=list.map(b=>`<button class="chip ${filter===b.id?'on':''} ${filter&&filter!==b.id?'dim':''}" data-id="${b.id??''}">${b.color?`<span class="sw" style="background:${b.color}"></span>`:''}${esc(b.name)}</button>`).join('');
-  chipsEl.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ const id=c.dataset.id||null; filter = filter===id?null:id; renderChips(); renderYear(); closePanel();});
-}
 const match = e => !filter || (filter==='__fest' ? e.type==='f' : e.bands.includes(filter));
-
-// ---- year calendar
-const yearEl=document.getElementById('year'); let sel=null;
+function renderChips(){
+  const el=document.getElementById('chips');
+  const list=[{id:null,name:'Todos'}, {id:'__fest',name:'Solo festivales'}, ...D.bands.filter(b=>bandEvents(b.id).length)];
+  el.innerHTML=list.map(b=>`<button class="chip ${filter===b.id?'on':''} ${filter&&filter!==b.id?'dim':''}" data-id="${b.id??''}">${b.color?`<span class="sw" style="background:${b.color}"></span>`:''}${esc(b.name)}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ const id=c.dataset.id||null; filter = filter===id?null:id; renderChips(); renderYear(); closePanel();});
+}
 function renderYear(){
-  const todayK=key(new Date());
+  const yearEl=document.getElementById('year'), todayK=key(new Date());
   yearEl.innerHTML = MES.map((m,mi)=>{
-    const first=new Date(2027,mi,1), days=new Date(2027,mi+1,0).getDate();
-    const off=(first.getDay()+6)%7;
-    let cells=['L','M','X','J','V','S','D'].map(d=>`<div class="dow">${d}</div>`).join('');
-    cells += '<div class="day empty"></div>'.repeat(off);
+    const first=new Date(2027,mi,1), days=new Date(2027,mi+1,0).getDate(), off=(first.getDay()+6)%7;
+    let cells=['L','M','X','J','V','S','D'].map(d=>`<div class="dow">${d}</div>`).join('') + '<div class="day empty"></div>'.repeat(off);
     let count=0;
     for(let d=1; d<=days; d++){
       const k=`2027-${String(mi+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      const evs=(byDay[k]||[]).filter(match);
-      const fest=evs.some(e=>e.type==='f');
-      const conc=evs.filter(e=>e.type==='c');
+      const evs=(byDay[k]||[]).filter(match), fest=evs.some(e=>e.type==='f'), conc=evs.filter(e=>e.type==='c');
       count+=evs.filter(e=>e.date===k).length;
-      const dots=[...new Set(conc.flatMap(e=>e.bands))].slice(0,6).map(id=>`<i style="background:${B[id].color}"></i>`).join('');
+      const dots=[...new Set(conc.flatMap(e=>e.bands))].slice(0,6).map(id=>`<i style="background:${B[id].color}"></i>`).join('') || (conc.length?'<i style="background:#fff"></i>':'');
       cells+=`<div class="day ${conc.length?'has':''} ${fest?'fest':''} ${k===todayK?'today':''} ${sel===k?'sel':''}" data-k="${k}" ${evs.length?'tabindex="0"':''}>${d}${dots?`<span class="dots">${dots}</span>`:''}</div>`;
     }
     return `<div class="month"><h3>${m}<small>${count? count+' evento'+(count>1?'s':'') : ''}</small></h3><div class="grid7">${cells}</div></div>`;
@@ -295,8 +345,7 @@ function renderYear(){
 }
 const panel=document.getElementById('panel');
 function openDay(k){
-  sel=k; renderYear();
-  const d=pd(k);
+  sel=k; renderYear(); const d=pd(k);
   document.getElementById('ptitle').textContent=`${DIAS[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]}`;
   document.getElementById('pbody').innerHTML=(byDay[k]||[]).filter(match).map(evRow).join('');
   panel.classList.add('on'); panel.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -304,7 +353,6 @@ function openDay(k){
 function closePanel(){ sel=null; panel.classList.remove('on'); }
 panel.querySelector('.x').onclick=()=>{closePanel();renderYear();};
 
-// ---- bands
 function renderBands(){
   const sorted=[...D.bands].sort((a,b)=>{const ea=bandEvents(a.id), eb=bandEvents(b.id); if(!!eb.length-!!ea.length) return !!eb.length-!!ea.length; return (ea[0]?.date||'z').localeCompare(eb[0]?.date||'z') || a.name.localeCompare(b.name);});
   document.getElementById('bands').innerHTML=sorted.map(b=>{
@@ -330,22 +378,126 @@ document.getElementById('mclose').onclick=()=>modal.classList.remove('on');
 modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
 
-// ---- festivals
-document.getElementById('fests').innerHTML=D.festivals.map(f=>{
-  const e={date:f.start,end:f.end};
-  return `<article class="fcard"><h3>${esc(f.name)}</h3><div class="fdate">${esc(fmt(e))} 2027</div>
-  <div class="meta">${esc(f.city)}${f.venue?' · '+esc(f.venue):''}${f.price?' · '+esc(f.price):''}</div>
-  ${f.bands.length?`<div class="ours">${f.bands.map(id=>`<span>${esc(B[id].name)}</span>`).join('')}</div>`:''}
-  <div class="others">${f.bands.length?'Y además: ':''}${esc(f.others)}</div>
-  ${links({tickets:f.tickets,tl:f.tickets_label,source:f.source})}</article>`;}).join('');
-document.getElementById('pending').innerHTML=D.pending_festivals.map(p=>`<li>${esc(p)}</li>`).join('');
+function renderRest(){
+  const withDates = D.bands.filter(b=>bandEvents(b.id).length).length;
+  document.getElementById('stats').innerHTML=`<span class="stat"><b>${D.concerts.length}</b>conciertos</span><span class="stat"><b>${D.festivals.length}</b>festivales</span><span class="stat"><b>${withDates}/${D.bands.length}</b>grupos con fechas</span>`;
+  document.getElementById('upd').textContent = pd(D.updated).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('srcs').innerHTML = D.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(', ');
+  document.getElementById('fests').innerHTML=[...D.festivals].sort((a,b)=>a.start.localeCompare(b.start)).map(f=>`<article class="fcard"><h3>${esc(f.name)}</h3><div class="fdate">${esc(fmt({date:f.start,end:f.end}))} 2027</div>
+    <div class="meta">${esc(f.city)}${f.venue?' · '+esc(f.venue):''}${f.price?' · '+esc(f.price):''}</div>
+    ${f.bands.filter(id=>B[id]).length?`<div class="ours">${f.bands.filter(id=>B[id]).map(id=>`<span>${esc(B[id].name)}</span>`).join('')}</div>`:''}
+    ${f.others?`<div class="others">${f.bands.length?'Y además: ':''}${esc(f.others)}</div>`:''}
+    ${f.manual?'<div class="others"><b>Añadido por ti</b></div>':''}
+    ${links({tickets:f.tickets,tl:f.tickets_label,source:f.source})}</article>`).join('');
+  document.getElementById('pending').innerHTML=D.pending_festivals.map(p=>`<li>${esc(p)}</li>`).join('');
+  let html='', lastM=-1;
+  events.forEach(e=>{ const m=pd(e.date).getMonth(); if(m!==lastM){html+=`<div class="month-head">${MES[m]}</div>`; lastM=m;} html+=evRow(e); });
+  document.getElementById('agenda').innerHTML=html;
+}
+function renderAll(){ index(); renderChips(); renderYear(); renderBands(); renderRest(); renderEditor(); }
 
-// ---- agenda
-let html='', lastM=-1;
-events.forEach(e=>{ const m=pd(e.date).getMonth(); if(m!==lastM){html+=`<div class="month-head">${MES[m]}</div>`; lastM=m;} html+=evRow(e); });
-document.getElementById('agenda').innerHTML=html;
+document.querySelectorAll('nav.tabs button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b===btn));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===btn.dataset.t));
+  window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
+});
 
-renderChips(); renderYear(); renderBands();
+// ================= EDITOR (guarda en GitHub) =================
+const $ = id => document.getElementById(id);
+const cfg = () => ({ tok: store.get('gp_tok')||'', repo: store.get('gp_repo')||DEFAULT_REPO, branch: store.get('gp_branch')||'main' });
+function gh(path, opts={}){
+  const c=cfg();
+  if(!c.tok) throw new Error('Falta el token de GitHub (paso 1).');
+  return fetch(`https://api.github.com/repos/${c.repo}/contents/${path}${opts.method?'':'?ref='+encodeURIComponent(c.branch)}`,{
+    method: opts.method||'GET',
+    headers:{'Authorization':'Bearer '+c.tok,'Accept':'application/vnd.github+json'},
+    body: opts.body?JSON.stringify(opts.body):undefined
+  }).then(async r=>{ if(!r.ok){ const t=await r.text(); throw new Error(`GitHub ${r.status}: ${t.slice(0,160)}`);} return r.json(); });
+}
+const b64 = str => btoa(unescape(encodeURIComponent(str)));
+const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+async function putFile(path, contentB64, message){
+  let sha; try{ sha=(await gh(path)).sha; }catch(e){ if(!/404/.test(e.message)) throw e; }
+  return gh(path,{method:'PUT',body:{message, content:contentB64, branch:cfg().branch, ...(sha?{sha}:{})}});
+}
+// lee data.json del repo, aplica el cambio y lo vuelve a guardar (evita pisar la actualización automática)
+async function commitData(mutator, message){
+  const f=await gh('data.json');
+  const data=JSON.parse(unb64(f.content));
+  mutator(data);
+  await gh('data.json',{method:'PUT',body:{message, content:b64(JSON.stringify(data,null,2)+'\n'), sha:f.sha, branch:cfg().branch}});
+  D=data; renderAll();
+}
+function say(id, txt, ok=true){ const el=$(id); el.textContent=txt; el.className='msg '+(ok?'ok':'err'); }
+function resizeImage(file, max=900){
+  return new Promise((res,rej)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{ const s=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement('canvas');
+      c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.85).split(',')[1]); };
+    img.onerror=()=>rej(new Error('No se pudo leer la imagen.')); img.src=url;
+  });
+}
+function renderEditor(){
+  const c=cfg(); $('repoName').textContent=c.repo; $('repo').value=c.repo; $('branch').value=c.branch; if(c.tok) $('tok').placeholder='•••••• (guardado)';
+  const cur=$('bSel').value;
+  $('bSel').innerHTML='<option value="">➕ Grupo nuevo</option>'+[...D.bands].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('');
+  $('bSel').value=B[cur]?cur:'';
+  $('cBands').innerHTML=[...D.bands].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<label><input type="checkbox" value="${b.id}">${esc(b.name)}</label>`).join('');
+  const mine=[...D.concerts.filter(x=>x.manual).map(x=>({k:'c',id:x.id||x.date+x.title,t:`${x.date} · ${x.title}`})),
+              ...D.festivals.filter(x=>x.manual).map(x=>({k:'f',id:x.id,t:`${x.start} · ${x.name}`})),
+              ...D.bands.filter(x=>x.manual).map(x=>({k:'b',id:x.id,t:`Grupo · ${x.name}`}))];
+  $('mine').innerHTML=mine.length?mine.map(m=>`<li><span>${esc(m.t)}</span><button data-k="${m.k}" data-id="${esc(m.id)}">Borrar</button></li>`).join(''):'<li>Nada todavía.</li>';
+  $('mine').querySelectorAll('button').forEach(btn=>btn.onclick=async()=>{
+    if(!confirm('¿Borrar este elemento?')) return;
+    const {k,id}=btn.dataset;
+    try{ await commitData(d=>{
+      if(k==='c') d.concerts=d.concerts.filter(x=>!(x.manual && (x.id||x.date+x.title)===id));
+      if(k==='f') d.festivals=d.festivals.filter(x=>!(x.manual && x.id===id));
+      if(k==='b'){ d.bands=d.bands.filter(x=>x.id!==id); d.concerts.forEach(x=>x.bands=x.bands.filter(b=>b!==id)); d.festivals.forEach(x=>x.bands=x.bands.filter(b=>b!==id)); }
+    }, 'Borrado manual: '+id); }catch(e){ alert(e.message); }
+  });
+}
+$('bSel').onchange=()=>{ const b=B[$('bSel').value]||{}; $('bName').value=b.name||''; $('bOrig').value=b.origin||''; $('bColor').value=b.color||'#ff2d7a'; $('bWeb').value=b.web||''; $('bNote').value=b.note||''; $('bPhoto').value=''; $('bNoPhoto').checked=false; };
+$('saveTok').onclick=()=>{ if($('tok').value.trim()) store.set('gp_tok',$('tok').value.trim()); store.set('gp_repo',$('repo').value.trim()||DEFAULT_REPO); store.set('gp_branch',$('branch').value.trim()||'main'); $('tok').value='';
+  gh('data.json').then(()=>say('authMsg','Conectado ✔')).catch(e=>say('authMsg',e.message,false)); renderEditor(); };
+$('bSave').onclick=async()=>{
+  const name=$('bName').value.trim(); if(!name) return say('bMsg','Pon un nombre.',false);
+  const id=$('bSel').value || slug(name); $('bSave').disabled=true; say('bMsg','Guardando…');
+  try{
+    let photo;
+    if($('bPhoto').files[0]){ const data=await resizeImage($('bPhoto').files[0]); photo=`img/${id}.jpg`; await putFile(photo,data,'Foto de '+name); photo+='?v='+Date.now(); }
+    await commitData(d=>{
+      let b=d.bands.find(x=>x.id===id);
+      if(!b){ b={id, manual:true, photo:''}; d.bands.push(b); }
+      Object.assign(b,{name, origin:$('bOrig').value.trim(), color:$('bColor').value, web:$('bWeb').value.trim(), note:$('bNote').value.trim()});
+      if(photo) b.photo=photo; if($('bNoPhoto').checked) b.photo='';
+    }, ($('bSel').value?'Editar grupo: ':'Nuevo grupo: ')+name);
+    $('bSel').value=id; say('bMsg','Guardado ✔ La web pública se actualiza en 1-2 min.');
+  }catch(e){ say('bMsg',e.message,false); } finally{ $('bSave').disabled=false; }
+};
+$('cSave').onclick=async()=>{
+  const title=$('cTitle').value.trim(), date=$('cDate').value, end=$('cEnd').value||date, type=$('cType').value;
+  if(!title||!date||!$('cCity').value.trim()) return say('cMsg','Título, fecha y ciudad son obligatorios.',false);
+  if(end<date) return say('cMsg','La fecha final es anterior a la inicial.',false);
+  const bands=[...$('cBands').querySelectorAll('input:checked')].map(i=>i.value);
+  const base={city:$('cCity').value.trim(), venue:$('cVenue').value.trim(), price:$('cPrice').value.trim(), bands, others:$('cOthers').value.trim(), source:$('cSrc').value.trim(), tickets:$('cTix').value.trim(), tickets_label:$('cTL').value.trim(), manual:true};
+  $('cSave').disabled=true; say('cMsg','Guardando…');
+  try{
+    await commitData(d=>{
+      if(type==='f') d.festivals.push({id:slug(title)+'-'+date, name:title, start:date, end, ...base});
+      else d.concerts.push({id:slug(title)+'-'+date, date, title, ...base});
+      d.concerts.sort((a,b)=>a.date.localeCompare(b.date)); d.festivals.sort((a,b)=>a.start.localeCompare(b.start));
+    }, 'Añadido a mano: '+title+' '+date);
+    ['cTitle','cDate','cEnd','cCity','cVenue','cPrice','cOthers','cSrc','cTix','cTL'].forEach(i=>$(i).value='');
+    say('cMsg','Añadido ✔ La web pública se actualiza en 1-2 min.');
+  }catch(e){ say('cMsg',e.message,false); } finally{ $('cSave').disabled=false; }
+};
+
+// ---- arranque: datos incrustados y, si existe, data.json más reciente del servidor
+D = JSON.parse(document.getElementById('data').textContent);
+renderAll();
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j && j.bands){ D=j; renderAll(); } }).catch(()=>{});
 </script>
 </body>
 </html>

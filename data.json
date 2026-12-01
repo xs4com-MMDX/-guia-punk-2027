@@ -7,7 +7,8 @@
       "origin": "Ex-Dskarrila · punk rock",
       "color": "#ff2d55",
       "note": "Gira conjunta «Hasta que arda todo» con No Konforme.",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "soziedad-alkoholika",
@@ -15,7 +16,8 @@
       "origin": "Vitoria-Gasteiz · crossover/thrash",
       "color": "#e11d48",
       "note": "",
-      "web": "https://www.soziedadalkoholika.com"
+      "web": "https://www.soziedadalkoholika.com",
+      "photo": ""
     },
     {
       "id": "sons-of-aguirre",
@@ -23,7 +25,8 @@
       "origin": "Madrid · rap-punk",
       "color": "#f59e0b",
       "note": "Suelen girar junto a Scila.",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "lendakaris-muertos",
@@ -31,7 +34,8 @@
       "origin": "Pamplona-Iruña · punk",
       "color": "#22c55e",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "reincidentes",
@@ -39,7 +43,8 @@
       "origin": "Sevilla · punk rock",
       "color": "#ef4444",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "parabellum",
@@ -47,7 +52,8 @@
       "origin": "Punk rock",
       "color": "#a855f7",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "rat-zinger",
@@ -55,7 +61,8 @@
       "origin": "Bilbao · punk",
       "color": "#eab308",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "sex-pistols",
@@ -63,7 +70,8 @@
       "origin": "Londres · feat. Frank Carter",
       "color": "#ec4899",
       "note": "Su gira «Anarchy in the UK» cierra en diciembre de 2026; aún sin fechas de 2027.",
-      "web": "https://www.sexpistolsofficial.com"
+      "web": "https://www.sexpistolsofficial.com",
+      "photo": ""
     },
     {
       "id": "evaristo",
@@ -71,7 +79,8 @@
       "origin": "Ex-La Polla Records",
       "color": "#f97316",
       "note": "Gira de despedida; ha anunciado gira latinoamericana en primavera, aún sin fechas concretas.",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "el-drogas",
@@ -79,7 +88,8 @@
       "origin": "Ex-Barricada · Pamplona",
       "color": "#14b8a6",
       "note": "",
-      "web": "https://www.eldrogas.com"
+      "web": "https://www.eldrogas.com",
+      "photo": ""
     },
     {
       "id": "jokin-mcd",
@@ -87,7 +97,8 @@
       "origin": "Bilbao · punk",
       "color": "#84cc16",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "non-servium",
@@ -95,7 +106,8 @@
       "origin": "Móstoles · Oi!/street punk",
       "color": "#dc2626",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "radiocrimen",
@@ -103,7 +115,8 @@
       "origin": "Bilbao · punk",
       "color": "#64748b",
       "note": "Anunciaron un parón indefinido tras su gira de 2025.",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "narco",
@@ -111,7 +124,8 @@
       "origin": "Sevilla · metal-punk",
       "color": "#b91c1c",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "rammstein",
@@ -119,7 +133,8 @@
       "origin": "Berlín · metal industrial",
       "color": "#9ca3af",
       "note": "Rammstein no tiene gira en 2027. Las fechas son de Till Lindemann (su cantante) en solitario.",
-      "web": "https://www.till-lindemann.com"
+      "web": "https://www.till-lindemann.com",
+      "photo": ""
     },
     {
       "id": "kaotiko",
@@ -127,7 +142,8 @@
       "origin": "Vitoria-Gasteiz · punk rock",
       "color": "#fb7185",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "kaos-etiliko",
@@ -135,7 +151,8 @@
       "origin": "Álava · punk/hardcore",
       "color": "#f43f5e",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "periferia",
@@ -143,7 +160,8 @@
       "origin": "Punk rock",
       "color": "#06b6d4",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "def-con-dos",
@@ -151,7 +169,8 @@
       "origin": "Madrid · rap-metal",
       "color": "#facc15",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "boikot",
@@ -159,7 +178,8 @@
       "origin": "Madrid · punk rock",
       "color": "#e11d48",
       "note": "Presentando «No les interesa» (2026).",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "kop",
@@ -167,7 +187,8 @@
       "origin": "Euskal Herria · metal-punk",
       "color": "#16a34a",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "el-ultimo-ke-zierre",
@@ -175,7 +196,8 @@
       "origin": "Basauri · punk",
       "color": "#f97316",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "the-exploited",
@@ -183,7 +205,8 @@
       "origin": "Edimburgo · punk/hardcore",
       "color": "#ef4444",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     },
     {
       "id": "su-ta-gar",
@@ -191,7 +214,8 @@
       "origin": "Eibar · heavy metal en euskera",
       "color": "#d97706",
       "note": "",
-      "web": "https://sutagar.com/proximos-conciertos/"
+      "web": "https://sutagar.com/proximos-conciertos/",
+      "photo": ""
     },
     {
       "id": "eh-sukarra",
@@ -199,7 +223,8 @@
       "origin": "Eibar · hard rock/metal",
       "color": "#a3e635",
       "note": "",
-      "web": ""
+      "web": "",
+      "photo": ""
     }
   ],
   "concerts": [
@@ -431,6 +456,23 @@
       "tickets_label": "Tienda oficial S.A."
     },
     {
+      "id": "aupa-presentacion",
+      "name": "Aúpa Lumbreiras!! – Fiesta de presentación",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "city": "Villena (Alicante)",
+      "venue": "Plaza de Toros Cubierta",
+      "price": "desde 29 €",
+      "bands": [
+        "boikot"
+      ],
+      "others": "",
+      "source": "https://www.taquilla.com/entradas/boikot?t10cityorder=Villena",
+      "tickets": "https://www.taquilla.com/entradas/boikot?t10cityorder=Villena",
+      "tickets_label": "Taquilla.com",
+      "manual": true
+    },
+    {
       "id": "gazpatxo",
       "name": "Gazpatxo Rock Festival",
       "start": "2027-02-20",
@@ -593,10 +635,24 @@
       "source": "https://www.dodmagazine.es/festivales/",
       "tickets": "",
       "tickets_label": ""
+    },
+    {
+      "id": "aupa-lumbreiras",
+      "name": "Aúpa Lumbreiras!! Festival 2027",
+      "start": "2027-08-19",
+      "end": "2027-08-21",
+      "city": "Villena (Alicante)",
+      "venue": "Polideportivo Municipal",
+      "price": "",
+      "bands": [],
+      "others": "Cartel por anunciar",
+      "source": "",
+      "tickets": "",
+      "tickets_label": "",
+      "manual": true
     }
   ],
   "pending_festivals": [
-    "Aupa Lumbreiras!! (Villena)",
     "The Juergas Rock (Adra)",
     "Pirata Rock (Gandia)",
     "Pirata Madrid (Rivas)",
