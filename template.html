@@ -155,6 +155,19 @@ footer a{color:var(--paper)}
 .tag.mine{background:var(--paper);color:var(--ink)}
 .help{font-size:13px;color:#d6d1c4;line-height:1.5}
 .help code{background:#000;padding:1px 4px}
+
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.kpi{background:var(--paper);color:var(--ink);padding:10px 14px;min-width:130px}
+.kpi b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
+.kpi span{font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid #444;margin:8px 0 4px}
+.bars div{flex:1;background:var(--pink);min-height:2px;position:relative}
+.bars div i{position:absolute;inset:auto 0 0 0;background:var(--yellow)}
+.bars-x{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.tops table{width:100%;border-collapse:collapse;font-size:14px}
+.tops td{padding:5px 0;border-bottom:1px dashed #333}
+.tops td:last-child{text-align:right;font-weight:700}
 </style>
 </head>
 <body>
@@ -171,6 +184,7 @@ footer a{color:var(--paper)}
   <button data-t="fest">Festivales</button>
   <button data-t="lista">Agenda</button>
   <button data-t="editar">✏️ Editar</button>
+  <button data-t="visitas">📊 Visitas</button>
 </div></nav>
 
 <main class="wrap">
@@ -206,11 +220,10 @@ footer a{color:var(--paper)}
     <h2>Editar la guía</h2>
     <p class="sub">Los cambios se guardan en tu repositorio de GitHub y la web se vuelve a publicar sola en 1-2 minutos. Los grupos que añadas entran también en la búsqueda automática cada 2 días.</p>
     <div class="box" id="authbox" style="margin-bottom:18px">
-      <h3>1 · Conexión</h3>
-      <div class="help">Hace falta un <b>token de GitHub</b> (una sola vez por navegador): GitHub → Settings → Developer settings → Fine-grained tokens → <i>Generate new token</i> → acceso solo al repositorio <code id="repoName"></code> con permiso <b>Contents: Read and write</b>. Se guarda solo en este navegador.</div>
-      <label>Token de GitHub</label><input id="tok" type="password" placeholder="github_pat_…">
-      <div class="row2"><div><label>Repositorio (usuario/repo)</label><input id="repo"></div><div><label>Rama</label><input id="branch" value="main"></div></div>
-      <button class="go" id="saveTok">Guardar conexión</button> <span class="msg" id="authMsg"></span>
+      <h3>1 · Contraseña de edición</h3>
+      <div class="help">Escribe la contraseña de edición. Se recuerda mientras tengas abierta esta pestaña del navegador.</div>
+      <div class="row2"><div><label>Contraseña</label><input id="pw" type="password" autocomplete="current-password"></div><div style="display:flex;align-items:flex-end"><button class="go" id="savePw">Entrar</button></div></div>
+      <span class="msg" id="authMsg"></span>
     </div>
     <div class="ed-grid">
       <div class="box">
@@ -243,6 +256,16 @@ footer a{color:var(--paper)}
       </div>
     </div>
   </section>
+
+  <section id="visitas">
+    <h2>Visitas</h2>
+    <p class="sub">Contador privado: solo cuenta totales por día, país y ciudad (no guarda IPs). Se excluyen buscadores y robots.</p>
+    <div class="box" style="margin-bottom:18px;max-width:520px">
+      <div class="row2"><div><label>Contraseña de estadísticas</label><input id="spw" type="password" autocomplete="current-password"></div><div style="display:flex;align-items:flex-end"><button class="go" id="sGo">Ver visitas</button></div></div>
+      <span class="msg" id="sMsg"></span>
+    </div>
+    <div id="sOut"></div>
+  </section>
 </main>
 
 <div class="modal" id="modal"><div class="mbox"><div class="poster" id="mposter"></div><div class="in"><button class="close" id="mclose">CERRAR</button><div class="bname" id="mname" style="font-size:32px"></div><div class="borig" id="morig"></div><div id="mnote"></div><div id="mevents"></div></div></div></div>
@@ -253,7 +276,6 @@ footer a{color:var(--paper)}
 
 <script id="data" type="application/json">__DATA__</script>
 <script>
-const DEFAULT_REPO = 'xs4com-MMDX/-guia-punk-2027';
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MESC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -404,29 +426,26 @@ document.querySelectorAll('nav.tabs button').forEach(btn=>btn.onclick=()=>{
 
 // ================= EDITOR (guarda en GitHub) =================
 const $ = id => document.getElementById(id);
-const cfg = () => ({ tok: store.get('gp_tok')||'', repo: store.get('gp_repo')||DEFAULT_REPO, branch: store.get('gp_branch')||'main' });
-function gh(path, opts={}){
-  const c=cfg();
-  if(!c.tok) throw new Error('Falta el token de GitHub (paso 1).');
-  return fetch(`https://api.github.com/repos/${c.repo}/contents/${path}${opts.method?'':'?ref='+encodeURIComponent(c.branch)}`,{
-    method: opts.method||'GET',
-    headers:{'Authorization':'Bearer '+c.tok,'Accept':'application/vnd.github+json'},
-    body: opts.body?JSON.stringify(opts.body):undefined
-  }).then(async r=>{ if(!r.ok){ const t=await r.text(); throw new Error(`GitHub ${r.status}: ${t.slice(0,160)}`);} return r.json(); });
+const ss = { get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}} };
+const pw = () => ss.get('gp_pw') || '';
+async function api(path, body){
+  const r = await fetch('/api/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let j; try{ j=await r.json(); }catch(e){ throw new Error('El servidor no responde (¿estás en la web publicada?).'); }
+  if(!j.ok){ const e=new Error(j.error||('Error '+r.status)); e.status=r.status; throw e; }
+  return j;
 }
-const b64 = str => btoa(unescape(encodeURIComponent(str)));
-const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
-async function putFile(path, contentB64, message){
-  let sha; try{ sha=(await gh(path)).sha; }catch(e){ if(!/404/.test(e.message)) throw e; }
-  return gh(path,{method:'PUT',body:{message, content:contentB64, branch:cfg().branch, ...(sha?{sha}:{})}});
-}
-// lee data.json del repo, aplica el cambio y lo vuelve a guardar (evita pisar la actualización automática)
-async function commitData(mutator, message){
-  const f=await gh('data.json');
-  const data=JSON.parse(unb64(f.content));
-  mutator(data);
-  await gh('data.json',{method:'PUT',body:{message, content:b64(JSON.stringify(data,null,2)+'\n'), sha:f.sha, branch:cfg().branch}});
-  D=data; renderAll();
+// lee data.json del repo (vía Cloudflare), aplica el cambio y lo guarda; si otro lo cambió a la vez, reintenta
+async function commitData(mutator, message, image){
+  if(!pw()) throw new Error('Escribe primero la contraseña de edición (paso 1).');
+  for(let i=0;i<3;i++){
+    const {data, sha} = await api('data',{password:pw()});
+    const extra = mutator(data) || {};
+    try{
+      const res = await api('save',{password:pw(), sha, data, message, image: i===0||image?image:undefined});
+      D=data; renderAll(); return res;
+    }catch(e){ if(e.status!==409) throw e; }
+  }
+  throw new Error('No se pudo guardar: los datos cambiaban a la vez. Prueba de nuevo.');
 }
 function say(id, txt, ok=true){ const el=$(id); el.textContent=txt; el.className='msg '+(ok?'ok':'err'); }
 function resizeImage(file, max=900){
@@ -439,7 +458,7 @@ function resizeImage(file, max=900){
   });
 }
 function renderEditor(){
-  const c=cfg(); $('repoName').textContent=c.repo; $('repo').value=c.repo; $('branch').value=c.branch; if(c.tok) $('tok').placeholder='•••••• (guardado)';
+  if(pw()) $('pw').placeholder='•••••• (recordada)';
   const cur=$('bSel').value;
   $('bSel').innerHTML='<option value="">➕ Grupo nuevo</option>'+[...D.bands].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('');
   $('bSel').value=B[cur]?cur:'';
@@ -459,21 +478,22 @@ function renderEditor(){
   });
 }
 $('bSel').onchange=()=>{ const b=B[$('bSel').value]||{}; $('bName').value=b.name||''; $('bOrig').value=b.origin||''; $('bColor').value=b.color||'#ff2d7a'; $('bWeb').value=b.web||''; $('bNote').value=b.note||''; $('bPhoto').value=''; $('bNoPhoto').checked=false; };
-$('saveTok').onclick=()=>{ if($('tok').value.trim()) store.set('gp_tok',$('tok').value.trim()); store.set('gp_repo',$('repo').value.trim()||DEFAULT_REPO); store.set('gp_branch',$('branch').value.trim()||'main'); $('tok').value='';
-  gh('data.json').then(()=>say('authMsg','Conectado ✔')).catch(e=>say('authMsg',e.message,false)); renderEditor(); };
+$('savePw').onclick=async()=>{ const v=$('pw').value; if(!v) return say('authMsg','Escribe la contraseña.',false);
+  say('authMsg','Comprobando…'); try{ await api('data',{password:v}); ss.set('gp_pw',v); $('pw').value=''; $('pw').placeholder='•••••• (recordada)'; say('authMsg','Contraseña correcta ✔ Ya puedes editar.'); }catch(e){ say('authMsg',e.message,false); } };
 $('bSave').onclick=async()=>{
   const name=$('bName').value.trim(); if(!name) return say('bMsg','Pon un nombre.',false);
   const id=$('bSel').value || slug(name); $('bSave').disabled=true; say('bMsg','Guardando…');
   try{
-    let photo;
-    if($('bPhoto').files[0]){ const data=await resizeImage($('bPhoto').files[0]); photo=`img/${id}.jpg`; await putFile(photo,data,'Foto de '+name); photo+='?v='+Date.now(); }
+    let image;
+    if($('bPhoto').files[0]) image={name:id, b64: await resizeImage($('bPhoto').files[0])};
+    const stamp=Date.now();
     await commitData(d=>{
       let b=d.bands.find(x=>x.id===id);
       if(!b){ b={id, manual:true, photo:''}; d.bands.push(b); }
       Object.assign(b,{name, origin:$('bOrig').value.trim(), color:$('bColor').value, web:$('bWeb').value.trim(), note:$('bNote').value.trim()});
-      if(photo) b.photo=photo; if($('bNoPhoto').checked) b.photo='';
-    }, ($('bSel').value?'Editar grupo: ':'Nuevo grupo: ')+name);
-    $('bSel').value=id; say('bMsg','Guardado ✔ La web pública se actualiza en 1-2 min.');
+      if(image) b.photo=`img/${id}.jpg?v=${stamp}`; if($('bNoPhoto').checked) b.photo='';
+    }, ($('bSel').value?'Editar grupo: ':'Nuevo grupo: ')+name, image);
+    $('bSel').value=id; $('bPhoto').value=''; say('bMsg','Guardado ✔ La web pública se actualiza en 1-2 min.');
   }catch(e){ say('bMsg',e.message,false); } finally{ $('bSave').disabled=false; }
 };
 $('cSave').onclick=async()=>{
@@ -493,6 +513,30 @@ $('cSave').onclick=async()=>{
     say('cMsg','Añadido ✔ La web pública se actualiza en 1-2 min.');
   }catch(e){ say('cMsg',e.message,false); } finally{ $('cSave').disabled=false; }
 };
+
+// ================= VISITAS =================
+const CC={ES:'España',FR:'Francia',PT:'Portugal',DE:'Alemania',GB:'Reino Unido',US:'EE. UU.',MX:'México',AR:'Argentina',CL:'Chile',CO:'Colombia',IT:'Italia',NL:'Países Bajos',BE:'Bélgica',CH:'Suiza',IE:'Irlanda'};
+$('sGo').onclick=async()=>{
+  const v=$('spw').value || ss.get('gp_spw'); if(!v) return say('sMsg','Escribe la contraseña.',false);
+  say('sMsg','Cargando…');
+  try{
+    const {days}=await api('stats',{password:v}); ss.set('gp_spw',v); $('spw').value=''; say('sMsg','');
+    const tot=days.reduce((a,d)=>a+d.v,0), uni=days.reduce((a,d)=>a+d.u,0);
+    const today=new Date().toISOString().slice(0,10), td=days.find(d=>d.day===today)||{v:0,u:0};
+    const last=[]; for(let i=29;i>=0;i--){ const dt=new Date(Date.now()-i*864e5).toISOString().slice(0,10); last.push(days.find(d=>d.day===dt)||{day:dt,v:0,u:0}); }
+    const max=Math.max(1,...last.map(d=>d.v)), l30=last.reduce((a,d)=>a+d.v,0);
+    const agg=k=>{const m={}; days.forEach(d=>Object.entries(d[k]||{}).forEach(([n,c])=>m[n]=(m[n]||0)+c)); return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10);};
+    $('sOut').innerHTML=`<div class="kpis"><div class="kpi"><b>${tot}</b><span>visitas totales</span></div><div class="kpi"><b>${uni}</b><span>visitantes únicos (por día)</span></div><div class="kpi"><b>${td.v}</b><span>visitas hoy</span></div><div class="kpi"><b>${l30}</b><span>últimos 30 días</span></div></div>
+      <div class="box"><h3>Últimos 30 días</h3><div class="bars">${last.map(d=>`<div style="height:${d.v/max*100}%" title="${d.day}: ${d.v} visitas, ${d.u} únicos"><i style="height:${d.v?d.u/d.v*100:0}%"></i></div>`).join('')}</div>
+      <div class="bars-x"><span>${last[0].day.slice(5).split('-').reverse().join('/')}</span><span>hoy</span></div><div class="help" style="margin-top:6px"><span class="sw" style="background:var(--pink)"></span>visitas <span class="sw" style="background:var(--yellow);margin-left:10px"></span>únicos</div></div>
+      <div class="tops"><div class="box"><h3>Países</h3><table>${agg('c').map(([n,c])=>`<tr><td>${esc(CC[n]||n)}</td><td>${c}</td></tr>`).join('')||'<tr><td>Sin datos aún</td><td></td></tr>'}</table></div>
+      <div class="box"><h3>Ciudades</h3><table>${agg('city').map(([n,c])=>`<tr><td>${esc(n)}</td><td>${c}</td></tr>`).join('')||'<tr><td>Sin datos aún</td><td></td></tr>'}</table></div></div>`;
+  }catch(e){ say('sMsg',e.message,false); }
+};
+$('spw').onkeydown=e=>{if(e.key==='Enter')$('sGo').click()};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('savePw').click()};
+// cuenta la visita una vez por sesión (solo en la web publicada)
+if(location.protocol.startsWith('http') && !ss.get('gp_hit')){ ss.set('gp_hit','1'); fetch('/api/hit',{method:'POST'}).catch(()=>{}); }
 
 // ---- arranque: datos incrustados y, si existe, data.json más reciente del servidor
 D = JSON.parse(document.getElementById('data').textContent);

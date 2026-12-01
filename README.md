@@ -9,7 +9,11 @@ Web estática (una sola página) con el calendario 2027 de conciertos y festival
 - `build.py`: genera `index.html` a partir de `template.html` + `data.json` (`python3 build.py`).
 - `index.html`: la página publicada (generada, no editar a mano).
 
-Edición: pestaña «✏️ Editar» de la propia web (guarda en este repo vía API de GitHub con un token fine-grained con permiso Contents: Read and write). Permite añadir/editar grupos, subir fotos (carpeta `img/`) y añadir conciertos o festivales. Lo añadido a mano lleva `"manual": true`.
+Edición: pestaña «✏️ Editar» de la web, protegida con contraseña. Las funciones de Cloudflare Pages (`functions/api/`) comprueban la contraseña y guardan en este repo con un token de GitHub guardado como secreto. Permite añadir/editar grupos, subir fotos (carpeta `img/`) y añadir conciertos o festivales. Lo añadido a mano lleva `"manual": true`.
+
+Visitas: pestaña «📊 Visitas», protegida con otra contraseña. `/api/hit` cuenta visitas agregadas (día, país, ciudad; sin IPs) en el KV `VISITS`.
+
+Configuración en Cloudflare Pages (Settings → Variables and Secrets, tipo Secret): `EDIT_PASSWORD`, `STATS_PASSWORD`, `GITHUB_TOKEN` (fine-grained, solo este repo, Contents: Read and write). Binding KV: `VISITS`.
 
 Publicación: Cloudflare Pages conectado a este repositorio xs4com-MMDX/-guia-punk-2027 (rama `main`, sin comando de build, directorio de salida `/`). Cada push a `main` se publica solo.
 
