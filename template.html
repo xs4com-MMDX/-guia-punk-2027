@@ -81,8 +81,12 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;
 .tag{display:inline-block;font-family:'Special Elite',monospace;font-size:11px;padding:2px 6px;margin-right:6px;vertical-align:2px}
 .tag.fest{background:var(--yellow);color:var(--ink)}
 .tag.band{color:#fff}
-.ev a.src{font-size:12px}
-.panel a{color:#c2185b}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:14px;padding:5px 11px;text-decoration:none;border:2px solid currentColor}
+.btn.buy{background:var(--pink);color:#fff;border-color:var(--pink)}
+.btn.info{color:var(--paper)}
+.panel .btn.info,.fcard .btn.info{color:var(--ink)}
+.fcard .btn.buy{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
 /* band posters */
 .bands{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .bcard{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .12s}
@@ -193,8 +197,8 @@ const key = dt => dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'
 
 // ---- build unified event list
 const events = [];
-D.concerts.forEach(c=>events.push({type:'c',date:c.date,end:c.date,bands:c.bands,title:c.title,city:c.city,venue:c.venue,price:c.price,source:c.source}));
-D.festivals.forEach(f=>events.push({type:'f',date:f.start,end:f.end,bands:f.bands,title:f.name,city:f.city,venue:f.venue,price:f.price,source:f.source,others:f.others}));
+D.concerts.forEach(c=>events.push({type:'c',date:c.date,end:c.date,bands:c.bands,title:c.title,city:c.city,venue:c.venue,price:c.price,source:c.source,tickets:c.tickets,tl:c.tickets_label}));
+D.festivals.forEach(f=>events.push({type:'f',date:f.start,end:f.end,bands:f.bands,title:f.name,city:f.city,venue:f.venue,price:f.price,source:f.source,others:f.others,tickets:f.tickets,tl:f.tickets_label}));
 events.sort((a,b)=>a.date.localeCompare(b.date));
 const byDay = {};
 events.forEach(e=>{ for(let d=pd(e.date); d<=pd(e.end); d.setDate(d.getDate()+1)){ (byDay[key(d)] ||= []).push(e);} });
@@ -227,6 +231,10 @@ function fmt(e){
   if(e.date===e.end) return `${DIAS[a.getDay()]} ${a.getDate()} de ${MES[a.getMonth()]}`;
   return a.getMonth()===b.getMonth() ? `del ${a.getDate()} al ${b.getDate()} de ${MES[a.getMonth()]}` : `del ${a.getDate()} de ${MES[a.getMonth()]} al ${b.getDate()} de ${MES[b.getMonth()]}`;
 }
+function links(e){
+  const buy = e.tickets ? `<a class="btn buy" href="${esc(e.tickets)}" target="_blank" rel="noopener">🎟 Entradas · ${esc(e.tl)}</a>` : '';
+  return `<div class="links">${buy}<a class="btn info" href="${esc(e.source)}" target="_blank" rel="noopener">${e.tickets?'Info':'Info y entradas'} ↗</a></div>`;
+}
 function evRow(e){
   const a=pd(e.date);
   const tags = e.bands.map(id=>`<span class="tag band" style="background:${B[id].color}">${esc(B[id].name)}</span>`).join('');
@@ -235,7 +243,7 @@ function evRow(e){
   <div class="meta">${esc(fmt(e))} · ${esc(e.city)}${e.venue?' · '+esc(e.venue):''}${e.price?' · '+esc(e.price):''}</div>
   ${tags?`<div style="margin-top:6px">${tags}</div>`:''}
   ${e.others?`<div class="meta">También: ${esc(e.others)}</div>`:''}
-  <a class="src" href="${esc(e.source)}" target="_blank" rel="noopener">Fuente ↗</a></div></div>`;
+  ${links(e)}</div></div>`;
 }
 
 // ---- stats
@@ -313,7 +321,7 @@ function openBand(id){
   const b=B[id], ev=bandEvents(id);
   document.getElementById('mposter').innerHTML=poster(b,true);
   document.getElementById('mname').textContent=b.name;
-  document.getElementById('morig').textContent=b.origin;
+  document.getElementById('morig').innerHTML=esc(b.origin)+(b.web?` · <a href="${esc(b.web)}" target="_blank" rel="noopener">Web oficial ↗</a>`:'');
   document.getElementById('mnote').innerHTML=b.note?`<div class="bnote" style="margin-bottom:10px">${esc(b.note)}</div>`:'';
   document.getElementById('mevents').innerHTML=ev.length?ev.map(evRow).join(''):'<p class="bnone">Aún no hay fechas de 2027 anunciadas. La guía se revisa cada 2 días.</p>';
   modal.classList.add('on');
@@ -329,7 +337,7 @@ document.getElementById('fests').innerHTML=D.festivals.map(f=>{
   <div class="meta">${esc(f.city)}${f.venue?' · '+esc(f.venue):''}${f.price?' · '+esc(f.price):''}</div>
   ${f.bands.length?`<div class="ours">${f.bands.map(id=>`<span>${esc(B[id].name)}</span>`).join('')}</div>`:''}
   <div class="others">${f.bands.length?'Y además: ':''}${esc(f.others)}</div>
-  <a href="${esc(f.source)}" target="_blank" rel="noopener">Fuente ↗</a></article>`;}).join('');
+  ${links({tickets:f.tickets,tl:f.tickets_label,source:f.source})}</article>`;}).join('');
 document.getElementById('pending').innerHTML=D.pending_festivals.map(p=>`<li>${esc(p)}</li>`).join('');
 
 // ---- agenda

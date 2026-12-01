@@ -11,6 +11,7 @@ Publicación: Cloudflare Pages conectado a este repositorio (rama `main`, sin co
 
 ## Actualización cada 2 días
 
-1. Buscar fechas nuevas de 2027 para cada grupo de `data.json` y para los festivales (La Ganzúa, conciertos.club, webs oficiales de festivales, prensa musical).
+1. Buscar fechas nuevas de 2027 para cada grupo de `data.json` y para los festivales: primero en las webs oficiales de los grupos (campo `web`) y de los festivales, después en La Ganzúa, conciertos.club y prensa musical.
+   Cada concierto/festival lleva `tickets` (enlace de compra, el más directo posible) + `tickets_label` (vendedor) y `source` (página de información).
 2. Añadir solo fechas con fuente enlazable; no inventar ni estimar. Quitar fechas canceladas.
 3. Actualizar `updated` con la fecha del día, ejecutar `python3 build.py` y hacer commit + push a `main`.

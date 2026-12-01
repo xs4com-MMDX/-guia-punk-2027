@@ -6,175 +6,200 @@
       "name": "Laura Dsk",
       "origin": "Ex-Dskarrila · punk rock",
       "color": "#ff2d55",
-      "note": "Gira conjunta «Hasta que arda todo» con No Konforme."
+      "note": "Gira conjunta «Hasta que arda todo» con No Konforme.",
+      "web": ""
     },
     {
       "id": "soziedad-alkoholika",
       "name": "Soziedad Alkoholika",
       "origin": "Vitoria-Gasteiz · crossover/thrash",
       "color": "#e11d48",
-      "note": ""
+      "note": "",
+      "web": "https://www.soziedadalkoholika.com"
     },
     {
       "id": "sons-of-aguirre",
       "name": "Sons of Aguirre",
       "origin": "Madrid · rap-punk",
       "color": "#f59e0b",
-      "note": "Suelen girar junto a Scila."
+      "note": "Suelen girar junto a Scila.",
+      "web": ""
     },
     {
       "id": "lendakaris-muertos",
       "name": "Lendakaris Muertos",
       "origin": "Pamplona-Iruña · punk",
       "color": "#22c55e",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "reincidentes",
       "name": "Reincidentes",
       "origin": "Sevilla · punk rock",
       "color": "#ef4444",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "parabellum",
       "name": "Parabellum",
       "origin": "Punk rock",
       "color": "#a855f7",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "rat-zinger",
       "name": "Rat-Zinger",
       "origin": "Bilbao · punk",
       "color": "#eab308",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "sex-pistols",
       "name": "Sex Pistols",
       "origin": "Londres · feat. Frank Carter",
       "color": "#ec4899",
-      "note": "Su gira «Anarchy in the UK» cierra en diciembre de 2026; aún sin fechas de 2027."
+      "note": "Su gira «Anarchy in the UK» cierra en diciembre de 2026; aún sin fechas de 2027.",
+      "web": "https://www.sexpistolsofficial.com"
     },
     {
       "id": "evaristo",
       "name": "Evaristo",
       "origin": "Ex-La Polla Records",
       "color": "#f97316",
-      "note": "Gira de despedida; ha anunciado gira latinoamericana en primavera, aún sin fechas concretas."
+      "note": "Gira de despedida; ha anunciado gira latinoamericana en primavera, aún sin fechas concretas.",
+      "web": ""
     },
     {
       "id": "el-drogas",
       "name": "El Drogas",
       "origin": "Ex-Barricada · Pamplona",
       "color": "#14b8a6",
-      "note": ""
+      "note": "",
+      "web": "https://www.eldrogas.com"
     },
     {
       "id": "jokin-mcd",
       "name": "Jokin (MCD)",
       "origin": "Bilbao · punk",
       "color": "#84cc16",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "non-servium",
       "name": "Non Servium",
       "origin": "Móstoles · Oi!/street punk",
       "color": "#dc2626",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "radiocrimen",
       "name": "Radiocrimen",
       "origin": "Bilbao · punk",
       "color": "#64748b",
-      "note": "Anunciaron un parón indefinido tras su gira de 2025."
+      "note": "Anunciaron un parón indefinido tras su gira de 2025.",
+      "web": ""
     },
     {
       "id": "narco",
       "name": "Narco",
       "origin": "Sevilla · metal-punk",
       "color": "#b91c1c",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "rammstein",
       "name": "Rammstein",
       "origin": "Berlín · metal industrial",
       "color": "#9ca3af",
-      "note": "Rammstein no tiene gira en 2027. Las fechas son de Till Lindemann (su cantante) en solitario."
+      "note": "Rammstein no tiene gira en 2027. Las fechas son de Till Lindemann (su cantante) en solitario.",
+      "web": "https://www.till-lindemann.com"
     },
     {
       "id": "kaotiko",
       "name": "Kaotiko",
       "origin": "Vitoria-Gasteiz · punk rock",
       "color": "#fb7185",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "kaos-etiliko",
       "name": "Kaos Etiliko",
       "origin": "Álava · punk/hardcore",
       "color": "#f43f5e",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "periferia",
       "name": "Periferia",
       "origin": "Punk rock",
       "color": "#06b6d4",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "def-con-dos",
       "name": "Def Con Dos",
       "origin": "Madrid · rap-metal",
       "color": "#facc15",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "boikot",
       "name": "Boikot",
       "origin": "Madrid · punk rock",
       "color": "#e11d48",
-      "note": "Presentando «No les interesa» (2026)."
+      "note": "Presentando «No les interesa» (2026).",
+      "web": ""
     },
     {
       "id": "kop",
       "name": "KOP",
       "origin": "Euskal Herria · metal-punk",
       "color": "#16a34a",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "el-ultimo-ke-zierre",
       "name": "El Último Ke Zierre",
       "origin": "Basauri · punk",
       "color": "#f97316",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "the-exploited",
       "name": "The Exploited",
       "origin": "Edimburgo · punk/hardcore",
       "color": "#ef4444",
-      "note": ""
+      "note": "",
+      "web": ""
     },
     {
       "id": "su-ta-gar",
       "name": "Su Ta Gar",
       "origin": "Eibar · heavy metal en euskera",
       "color": "#d97706",
-      "note": ""
+      "note": "",
+      "web": "https://sutagar.com/proximos-conciertos/"
     },
     {
       "id": "eh-sukarra",
       "name": "EH Sukarra",
       "origin": "Eibar · hard rock/metal",
       "color": "#a3e635",
-      "note": ""
+      "note": "",
+      "web": ""
     }
   ],
   "concerts": [
@@ -186,8 +211,10 @@
       "title": "Laura Dsk + No Konforme",
       "city": "Zamora",
       "venue": "La Cueva del Jazz",
-      "price": "",
-      "source": "https://conciertos.club/zamora/conciertos/129063-laura-dsk-no-konforme"
+      "price": "16,50 €",
+      "source": "https://conciertos.club/zamora/conciertos/129063-laura-dsk-no-konforme",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-01-23",
@@ -198,7 +225,9 @@
       "city": "Donostia",
       "venue": "Intxaurrondo Kultur Etxea",
       "price": "21 € / 25 € taquilla",
-      "source": "https://conciertos.club/gipuzkoa-san-sebastian-donostia/conciertos/127961-def-con-dos-the-kraven-pandemoldium"
+      "source": "https://conciertos.club/gipuzkoa-san-sebastian-donostia/conciertos/127961-def-con-dos-the-kraven-pandemoldium",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-01-29",
@@ -209,7 +238,9 @@
       "city": "Barcelona",
       "venue": "Razzmatazz 2",
       "price": "15 €",
-      "source": "https://conciertos.club/artistas/periferia"
+      "source": "https://conciertos.club/artistas/periferia",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-02-13",
@@ -220,7 +251,9 @@
       "city": "Berlín (Alemania)",
       "venue": "Astra Kulturhaus",
       "price": "desde 51,30 €",
-      "source": "https://feverup.com/music/de/artist/84b08f47-the-exploited"
+      "source": "https://feverup.com/music/de/artist/84b08f47-the-exploited",
+      "tickets": "https://feverup.com/music/de/artist/84b08f47-the-exploited",
+      "tickets_label": "Fever"
     },
     {
       "date": "2027-02-19",
@@ -231,7 +264,9 @@
       "city": "León",
       "venue": "Espacio Vías",
       "price": "24,86 €",
-      "source": "https://conciertos.club/leon/conciertos/129024-def-con-dos"
+      "source": "https://conciertos.club/leon/conciertos/129024-def-con-dos",
+      "tickets": "https://www.musikaze.net",
+      "tickets_label": "Musikaze"
     },
     {
       "date": "2027-02-20",
@@ -242,7 +277,9 @@
       "city": "Zaragoza",
       "venue": "Teatro de las Esquinas",
       "price": "",
-      "source": "https://conciertos.club/zaragoza/conciertos/130632-lendakaris-muertos"
+      "source": "https://conciertos.club/zaragoza/conciertos/130632-lendakaris-muertos",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-02-26",
@@ -253,7 +290,9 @@
       "city": "Burgos",
       "venue": "Sala Andén 56",
       "price": "24,20 €",
-      "source": "https://www.laganzua.net/conciertos/lendakaris-muertos-burgos-1017379"
+      "source": "https://www.laganzua.net/conciertos/lendakaris-muertos-burgos-1017379",
+      "tickets": "https://www.entradas.com/event/lendakaris-muertos-sala-anden-56-22167243/",
+      "tickets_label": "Entradas.com"
     },
     {
       "date": "2027-02-27",
@@ -264,7 +303,9 @@
       "city": "Bilbao",
       "venue": "Santana 27",
       "price": "22 € / 27 € taquilla",
-      "source": "https://conciertos.club/bilbao-bizkaia/conciertos/127985-lendakaris-muertos"
+      "source": "https://conciertos.club/bilbao-bizkaia/conciertos/127985-lendakaris-muertos",
+      "tickets": "https://www.codetickets.com",
+      "tickets_label": "Codetickets"
     },
     {
       "date": "2027-03-06",
@@ -275,7 +316,9 @@
       "city": "Villava (Navarra)",
       "venue": "Sala Totem",
       "price": "",
-      "source": "https://conciertos.club/artistas/kop"
+      "source": "https://conciertos.club/artistas/kop",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-03-13",
@@ -286,7 +329,9 @@
       "city": "Zaragoza",
       "venue": "Oasis Club Teatro",
       "price": "",
-      "source": "https://conciertos.club/zaragoza/conciertos/130635-sons-of-aguirre-scila"
+      "source": "https://conciertos.club/zaragoza/conciertos/130635-sons-of-aguirre-scila",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-03-19",
@@ -297,7 +342,22 @@
       "city": "Pamplona-Iruña",
       "venue": "Zentral",
       "price": "",
-      "source": "https://conciertos.club/navarra-pamplona-iruna/conciertos/128433-lendakaris-muertos"
+      "source": "https://conciertos.club/navarra-pamplona-iruna/conciertos/128433-lendakaris-muertos",
+      "tickets": "https://www.musikaze.net",
+      "tickets_label": "Musikaze"
+    },
+    {
+      "date": "2027-03-20",
+      "bands": [
+        "sons-of-aguirre"
+      ],
+      "title": "Sons of Aguirre + Scila",
+      "city": "Madrid",
+      "venue": "La Riviera",
+      "price": "22 €",
+      "source": "https://conciertos.club/madrid/conciertos/129590-sons-of-aguirre-scila",
+      "tickets": "https://www.enterticket.es",
+      "tickets_label": "Enterticket"
     },
     {
       "date": "2027-04-02",
@@ -308,7 +368,9 @@
       "city": "Murcia",
       "venue": "Garaje Beat Club",
       "price": "22 € / 27 € taquilla",
-      "source": "https://conciertos.club/murcia/conciertos/129662-lendakaris-muertos"
+      "source": "https://conciertos.club/murcia/conciertos/129662-lendakaris-muertos",
+      "tickets": "https://www.compralaentrada.com",
+      "tickets_label": "Compralaentrada"
     },
     {
       "date": "2027-05-14",
@@ -319,7 +381,9 @@
       "city": "Granada",
       "venue": "El Tren",
       "price": "",
-      "source": "https://conciertos.club/artistas/def-con-dos"
+      "source": "https://conciertos.club/artistas/def-con-dos",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-11-05",
@@ -330,7 +394,9 @@
       "city": "Madrid",
       "venue": "La Riviera",
       "price": "",
-      "source": "https://music.mxdwn.com/2026/11/12/news/rammsteins-till-lindemann-announces-spring-2027-north-american-tour-dates/"
+      "source": "https://www.till-lindemann.com",
+      "tickets": "https://www.madnesslive.es/es/conciertos-en-madrid/2077-comprar-entrada-till-lindemann-madrid.html",
+      "tickets_label": "Madness Live"
     },
     {
       "date": "2027-11-09",
@@ -341,10 +407,29 @@
       "city": "Barcelona",
       "venue": "Razzmatazz",
       "price": "",
-      "source": "https://music.mxdwn.com/2026/11/12/news/rammsteins-till-lindemann-announces-spring-2027-north-american-tour-dates/"
+      "source": "https://www.till-lindemann.com",
+      "tickets": "http://www.madnesslive.es/es/conciertos-en-barcelona/2078-comprar-entrada-till-lindemann-barcelona.html",
+      "tickets_label": "Madness Live"
     }
   ],
   "festivals": [
+    {
+      "id": "radikal-fest",
+      "name": "Radikal Fest",
+      "start": "2027-01-29",
+      "end": "2027-01-29",
+      "city": "Salt (Girona)",
+      "venue": "Sala La Mirona",
+      "price": "",
+      "bands": [
+        "soziedad-alkoholika",
+        "kop"
+      ],
+      "others": "Kaos Urbano, Último Rekurso",
+      "source": "https://soziedadalkoholika.com/conciertos/radikal-fest-salt-girona/",
+      "tickets": "https://tienda.soziedadalkoholika.com/entradas/#radikal-fest",
+      "tickets_label": "Tienda oficial S.A."
+    },
     {
       "id": "gazpatxo",
       "name": "Gazpatxo Rock Festival",
@@ -361,7 +446,9 @@
         "kaotiko"
       ],
       "others": "Manifa, Deaf Devils, MOMO, Combo Calada",
-      "source": "https://www.laganzua.net/festivales/gazpatxo-rock-festival-2027-ayora-1017335"
+      "source": "https://www.laganzua.net/festivales/gazpatxo-rock-festival-2027-ayora-1017335",
+      "tickets": "https://www.taquilla.com/entradas/gazpatxo-rock",
+      "tickets_label": "Taquilla.com"
     },
     {
       "id": "vina-rock",
@@ -373,7 +460,27 @@
       "price": "abonos desde 30 € (preventa)",
       "bands": [],
       "others": "Hard GZ, Dubioza Kolektiv, Rulo y la Contrabanda, Mägo de Oz, Mala Rodríguez… (55 grupos anunciados)",
-      "source": "https://www.laganzua.net/festivales/festival-vina-rock-2027-villarrobledo-1018092"
+      "source": "https://www.laganzua.net/festivales/festival-vina-rock-2027-villarrobledo-1018092",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
+      "id": "extremusika",
+      "name": "Extremúsika",
+      "start": "2027-04-29",
+      "end": "2027-05-01",
+      "city": "Cáceres",
+      "venue": "Recinto Hípico",
+      "price": "",
+      "bands": [
+        "soziedad-alkoholika",
+        "boikot",
+        "laura-dsk"
+      ],
+      "others": "La Pegatina, Saratoga, Sôber, Kaos Urbano, La Gripe y Tú, Sínkope, Metrika… (día de cada grupo por confirmar)",
+      "source": "https://soziedadalkoholika.com/conciertos/extremusika-caceres/",
+      "tickets": "https://tienda.soziedadalkoholika.com/entradas/#extremusika",
+      "tickets_label": "Tienda oficial S.A."
     },
     {
       "id": "bilbo-n-roll",
@@ -385,7 +492,9 @@
       "price": "",
       "bands": [],
       "others": "The Interrupters, Reconstruction Tour, Haywire…",
-      "source": "https://www.laganzua.net/festivales/bilbo-n-roll-festival-2027-bilbao-1017632"
+      "source": "https://www.laganzua.net/festivales/bilbo-n-roll-festival-2027-bilbao-1017632",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "id": "barna-n-roll",
@@ -397,7 +506,9 @@
       "price": "",
       "bands": [],
       "others": "The Interrupters, Reconstruction Tour, Haywire…",
-      "source": "https://www.laganzua.net/festivales/barna-n-roll-festival-2027-barcelona-1017634"
+      "source": "https://www.laganzua.net/festivales/barna-n-roll-festival-2027-barcelona-1017634",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "id": "z-live",
@@ -409,7 +520,9 @@
       "price": "",
       "bands": [],
       "others": "Edguy, Stratovarius, Primordial (primer avance)",
-      "source": "https://www.dodmagazine.es/festivales/"
+      "source": "https://www.dodmagazine.es/festivales/",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "id": "azkena",
@@ -421,7 +534,9 @@
       "price": "",
       "bands": [],
       "others": "Bad Religion, Patti Smith, Marilyn Manson, Slash, Wilco, Billy Talent…",
-      "source": "https://www.laganzua.net/noticias/32740-azkena-rock-2027-patti-smith-bad-religion-marilyn-manson-slash-y-wilco-en-su-25-aniversario"
+      "source": "https://www.laganzua.net/noticias/32740-azkena-rock-2027-patti-smith-bad-religion-marilyn-manson-slash-y-wilco-en-su-25-aniversario",
+      "tickets": "https://feverup.com/m/665023",
+      "tickets_label": "Fever"
     },
     {
       "id": "vintoro",
@@ -433,7 +548,9 @@
       "price": "",
       "bands": [],
       "others": "Cartel por anunciar",
-      "source": "https://www.dodmagazine.es/festivales/"
+      "source": "https://www.dodmagazine.es/festivales/",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "id": "resurrection",
@@ -445,7 +562,9 @@
       "price": "",
       "bands": [],
       "others": "Mötley Crüe, Evanescence, Parkway Drive, Lorna Shore, Helloween… (72 bandas anunciadas)",
-      "source": "https://www.dodmagazine.es/confirmaciones-resurrection-fest-2027/"
+      "source": "https://www.dodmagazine.es/confirmaciones-resurrection-fest-2027/",
+      "tickets": "https://www.resurrectionfest.es",
+      "tickets_label": "Web oficial"
     },
     {
       "id": "rockfest-bcn",
@@ -457,7 +576,9 @@
       "price": "",
       "bands": [],
       "others": "Cartel por anunciar",
-      "source": "https://www.frontstagefestivals.com/festival/rock-fest-barcelona-2027"
+      "source": "https://www.frontstagefestivals.com/festival/rock-fest-barcelona-2027",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "id": "rock-imperium",
@@ -469,7 +590,9 @@
       "price": "",
       "bands": [],
       "others": "Cartel por anunciar",
-      "source": "https://www.dodmagazine.es/festivales/"
+      "source": "https://www.dodmagazine.es/festivales/",
+      "tickets": "",
+      "tickets_label": ""
     }
   ],
   "pending_festivals": [
@@ -482,6 +605,10 @@
     "Galleta Rock (Aguilar de Campoo)"
   ],
   "sources": [
+    {
+      "name": "webs oficiales de los grupos",
+      "url": "https://www.soziedadalkoholika.com"
+    },
     {
       "name": "La Ganzúa",
       "url": "https://www.laganzua.net/conciertos/espana/2027"
