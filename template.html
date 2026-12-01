@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Conciertos Punk 2027</title>
+<meta name="description" content="Calendario 2027 de conciertos y festivales de punk rock: Soziedad Alkoholika, Lendakaris Muertos, Reincidentes, Boikot, Def Con Dos y más.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0d; --paper:#f2eee3; --ink:#111; --pink:#ff2d7a; --yellow:#ffe500; --muted:#9a968c;
+  --card:#181818; --line:#2a2a2a; --fest:#ffe500;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--yellow)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header{position:relative;overflow:hidden;border-bottom:4px solid var(--pink);
+  background:
+   radial-gradient(circle at 20% 30%,rgba(255,45,122,.25) 0 2px,transparent 3px) 0 0/14px 14px,
+   linear-gradient(135deg,#141414,#0a0a0a)}
+.hero{padding-top:36px;padding-bottom:22px}
+.kicker{font-family:'Special Elite',monospace;color:var(--yellow);letter-spacing:.08em;font-size:14px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(46px,11vw,120px);line-height:.95;margin:18px 0 10px;text-transform:uppercase;letter-spacing:.01em}
+h1 .y{background:var(--pink);color:var(--bg);padding:0 .12em;display:inline-block;transform:rotate(-2deg)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{background:var(--paper);color:var(--ink);font-family:'Special Elite',monospace;padding:6px 10px;font-size:14px;transform:rotate(-1deg)}
+.stat:nth-child(2){transform:rotate(1.2deg);background:var(--yellow)}
+.stat:nth-child(3){transform:rotate(-.6deg)}
+.stat b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;margin-right:4px}
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.tabs button{flex:0 0 auto;font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:18px;
+  background:transparent;color:var(--paper);border:2px solid var(--paper);padding:6px 14px;cursor:pointer}
+nav.tabs button.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+section{display:none;padding:24px 0 48px}
+section.on{display:block}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+/* legend + filters */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:14px;align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.sw.f{border-radius:2px;background:repeating-linear-gradient(45deg,var(--fest) 0 3px,#b8a400 3px 6px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font-size:12px;border:1px solid var(--line);background:#141414;color:var(--paper);padding:5px 9px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip .sw{margin:0;width:9px;height:9px}
+.chip.on{border-color:var(--paper);background:#262626}
+.chip.dim{opacity:.45}
+/* year calendar */
+.year{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.month{background:var(--card);border:1px solid var(--line);padding:12px}
+.month h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 8px;font-size:22px;display:flex;justify-content:space-between;align-items:baseline}
+.month h3 small{font-family:Inter,sans-serif;font-size:11px;color:var(--muted);font-weight:600}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dow{font-size:10px;color:var(--muted);text-align:center;padding-bottom:2px;font-weight:600}
+.day{aspect-ratio:1/1;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px;background:#111;position:relative;color:#bdb8ad;border:1px solid transparent}
+.day.empty{background:transparent}
+.day.has{cursor:pointer;color:#fff;font-weight:800;background:#1f1f1f;border-color:#3a3a3a}
+.day.fest{background:repeating-linear-gradient(45deg,rgba(255,229,0,.28) 0 4px,rgba(255,229,0,.12) 4px 8px);color:#fff;cursor:pointer;border-color:rgba(255,229,0,.6)}
+.day.sel{outline:2px solid var(--pink);outline-offset:1px}
+.dots{display:flex;gap:2px;margin-top:auto;margin-bottom:4px;flex-wrap:wrap;justify-content:center;max-width:90%}
+.dots i{width:6px;height:6px;border-radius:50%;display:block}
+.today{box-shadow:inset 0 0 0 1px var(--pink)}
+/* day panel */
+.panel{margin-top:18px;background:var(--paper);color:var(--ink);padding:16px;display:none;position:relative}
+.panel.on{display:block}
+.panel h4{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 10px;font-size:24px}
+.panel .x{position:absolute;right:10px;top:6px;border:0;background:transparent;font-size:26px;cursor:pointer;color:var(--ink)}
+/* event rows */
+.ev{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed #3a3a3a}
+.panel .ev{border-color:#c9c3b3}
+.date-block{font-family:Anton,Impact,sans-serif;text-align:center;background:var(--paper);color:var(--ink);padding:6px 0;line-height:1}
+.panel .date-block{background:var(--ink);color:var(--paper)}
+.date-block .d{font-size:30px;display:block}
+.date-block .m{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.date-block.f{background:var(--yellow);color:var(--ink)}
+.ev .t{font-weight:800;font-size:16px}
+.ev .meta{font-size:13px;color:var(--muted);margin-top:3px}
+.panel .ev .meta{color:#555}
+.tag{display:inline-block;font-family:'Special Elite',monospace;font-size:11px;padding:2px 6px;margin-right:6px;vertical-align:2px}
+.tag.fest{background:var(--yellow);color:var(--ink)}
+.tag.band{color:#fff}
+.ev a.src{font-size:12px}
+.panel a{color:#c2185b}
+/* band posters */
+.bands{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.bcard{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .12s}
+.bcard:hover{transform:translateY(-3px) rotate(-.4deg)}
+.poster{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--ink)}
+.poster svg{width:100%;height:100%;display:block}
+.bbody{padding:12px 12px 14px}
+.bname{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1}
+.borig{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.bcount{font-family:'Special Elite',monospace;font-size:13px}
+.bcount b{color:var(--yellow)}
+.bnext{font-size:13px;margin-top:6px}
+.bnone{font-size:12px;color:var(--muted);font-style:italic}
+.bnote{font-size:12px;color:#d6d1c4;margin-top:8px;border-left:3px solid var(--pink);padding-left:8px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 12px}
+.modal.on{display:flex}
+.mbox{background:var(--bg);border:2px solid var(--paper);max-width:640px;width:100%}
+.mbox .poster{aspect-ratio:16/7}
+.mbox .in{padding:16px}
+.mbox .close{float:right;background:var(--paper);color:var(--ink);border:0;font-family:Anton,Impact,sans-serif;font-size:16px;padding:6px 12px;cursor:pointer}
+/* festivals */
+.fests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.fcard{background:var(--yellow);color:var(--ink);padding:16px;position:relative;box-shadow:6px 6px 0 var(--pink)}
+.fcard:nth-child(even){transform:rotate(.5deg)}
+.fcard:nth-child(odd){transform:rotate(-.5deg)}
+.fcard h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;line-height:1;margin:0 0 6px}
+.fdate{font-family:'Special Elite',monospace;font-size:15px;margin-bottom:6px}
+.fcard .meta{font-size:13px}
+.fcard .ours{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.fcard .ours span{background:var(--ink);color:var(--yellow);font-size:12px;padding:3px 7px;font-weight:700}
+.fcard .others{font-size:12px;margin-top:8px;opacity:.85}
+.fcard a{color:var(--ink);font-size:12px}
+.pending{margin-top:28px;border:2px dashed var(--line);padding:14px}
+.pending h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 8px}
+.pending ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;columns:2}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--paper)}
+.month-head{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:26px 0 4px;color:var(--pink)}
+@media (max-width:520px){
+  .ev{grid-template-columns:60px 1fr}
+  .date-block .d{font-size:24px}
+  .pending ul{columns:1}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div class="kicker">// AGENDA DE PUNK ROCK · ACTUALIZADA CADA 2 DÍAS</div>
+    <h1>Guía de conciertos <span class="y">2027</span></h1>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap">
+  <button data-t="cal" class="on">Calendario</button>
+  <button data-t="grupos">Grupos</button>
+  <button data-t="fest">Festivales</button>
+  <button data-t="lista">Agenda</button>
+</div></nav>
+
+<main class="wrap">
+  <section id="cal" class="on">
+    <h2>Calendario 2027</h2>
+    <p class="sub">Toca un día marcado para ver quién toca. Filtra por grupo con las etiquetas.</p>
+    <div class="legend"><span><span class="sw" style="background:#fff"></span>Concierto (color del grupo)</span><span><span class="sw f"></span>Festival</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="panel" id="panel"><button class="x" aria-label="Cerrar">×</button><h4 id="ptitle"></h4><div id="pbody"></div></div>
+    <div class="year" id="year"></div>
+  </section>
+
+  <section id="grupos">
+    <h2>Los grupos</h2>
+    <p class="sub">Toca un grupo para ver todas sus fechas de 2027.</p>
+    <div class="bands" id="bands"></div>
+  </section>
+
+  <section id="fest">
+    <h2>Festivales 2027</h2>
+    <p class="sub">En negro, los grupos de la guía ya confirmados en cada cartel.</p>
+    <div class="fests" id="fests"></div>
+    <div class="pending"><h3>Festivales habituales aún sin fechas 2027</h3><ul id="pending"></ul></div>
+  </section>
+
+  <section id="lista">
+    <h2>Agenda completa</h2>
+    <p class="sub">Todos los conciertos y festivales por orden de fecha.</p>
+    <div id="agenda"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="mbox"><div class="poster" id="mposter"></div><div class="in"><button class="close" id="mclose">CERRAR</button><div class="bname" id="mname" style="font-size:32px"></div><div class="borig" id="morig"></div><div id="mnote"></div><div id="mevents"></div></div></div></div>
+
+<footer class="wrap">
+  <div>Última actualización: <b id="upd"></b>. Datos recopilados de <span id="srcs"></span>. Las fechas pueden cambiar: confirma siempre en la venta oficial de entradas.</div>
+</footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MESC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const B = Object.fromEntries(D.bands.map(b=>[b.id,b]));
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pd = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const key = dt => dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+
+// ---- build unified event list
+const events = [];
+D.concerts.forEach(c=>events.push({type:'c',date:c.date,end:c.date,bands:c.bands,title:c.title,city:c.city,venue:c.venue,price:c.price,source:c.source}));
+D.festivals.forEach(f=>events.push({type:'f',date:f.start,end:f.end,bands:f.bands,title:f.name,city:f.city,venue:f.venue,price:f.price,source:f.source,others:f.others}));
+events.sort((a,b)=>a.date.localeCompare(b.date));
+const byDay = {};
+events.forEach(e=>{ for(let d=pd(e.date); d<=pd(e.end); d.setDate(d.getDate()+1)){ (byDay[key(d)] ||= []).push(e);} });
+const bandEvents = id => events.filter(e=>e.bands.includes(id));
+
+// ---- poster generator (original graphic per band, no photos)
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function poster(b, wide){
+  const h=hash(b.id), r=n=>((h>>>(n*3))%1000)/1000;
+  const W=400, H= wide?175:300, c=b.color;
+  const words=b.name.toUpperCase().split(' ');
+  const rot=(r(1)*8-4).toFixed(1);
+  const style=Math.floor(r(2)*3);
+  const lines = words.length>2 ? [words.slice(0,Math.ceil(words.length/2)).join(' '), words.slice(Math.ceil(words.length/2)).join(' ')] : words;
+  const maxLen=Math.max(...lines.map(l=>l.length));
+  const fs=Math.min(wide?70:96, (W*1.55)/Math.max(maxLen,3), (H*0.78)/lines.length);
+  const pid='p'+h;
+  let bg='';
+  if(style===0) bg=`<pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="${2+r(3)*2.2}" fill="#000" opacity=".35"/></pattern><rect width="${W}" height="${H}" fill="${c}"/><rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
+  else if(style===1) bg=`<pattern id="${pid}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(${30+r(4)*60})"><rect width="8" height="16" fill="#000" opacity=".28"/></pattern><rect width="${W}" height="${H}" fill="${c}"/><rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
+  else bg=`<rect width="${W}" height="${H}" fill="#111"/><polygon points="0,${H} ${W*0.65},0 ${W},0 ${W},${H}" fill="${c}"/>`;
+  const tx=lines.map((l,i)=>`<text x="${W/2}" y="${H/2 + (i-(lines.length-1)/2)*fs*0.92 + fs*0.34}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${fs.toFixed(0)}" fill="#f2eee3" stroke="#000" stroke-width="3" paint-order="stroke" letter-spacing="1">${esc(l)}</text>`).join('');
+  const tape=`<rect x="${W*0.08}" y="-6" width="70" height="22" fill="#f2eee3" opacity=".75" transform="rotate(-8 ${W*0.08} 0)"/><rect x="${W*0.78}" y="${H-14}" width="70" height="22" fill="#f2eee3" opacity=".75" transform="rotate(-6 ${W*0.78} ${H})"/>`;
+  const star=`<text x="${W-18}" y="30" text-anchor="end" font-family="Special Elite,monospace" font-size="15" fill="#fff" opacity=".9">Ⓐ 2027</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cartel de ${esc(b.name)}"><defs></defs>${bg}<g transform="rotate(${rot} ${W/2} ${H/2})">${tx}</g>${tape}${star}</svg>`;
+}
+
+function fmt(e){
+  const a=pd(e.date), b=pd(e.end);
+  if(e.date===e.end) return `${DIAS[a.getDay()]} ${a.getDate()} de ${MES[a.getMonth()]}`;
+  return a.getMonth()===b.getMonth() ? `del ${a.getDate()} al ${b.getDate()} de ${MES[a.getMonth()]}` : `del ${a.getDate()} de ${MES[a.getMonth()]} al ${b.getDate()} de ${MES[b.getMonth()]}`;
+}
+function evRow(e){
+  const a=pd(e.date);
+  const tags = e.bands.map(id=>`<span class="tag band" style="background:${B[id].color}">${esc(B[id].name)}</span>`).join('');
+  return `<div class="ev"><div class="date-block ${e.type==='f'?'f':''}"><span class="d">${a.getDate()}</span><span class="m">${MESC[a.getMonth()]}</span></div>
+  <div>${e.type==='f'?'<span class="tag fest">FESTIVAL</span>':''}<span class="t">${esc(e.title)}</span>
+  <div class="meta">${esc(fmt(e))} · ${esc(e.city)}${e.venue?' · '+esc(e.venue):''}${e.price?' · '+esc(e.price):''}</div>
+  ${tags?`<div style="margin-top:6px">${tags}</div>`:''}
+  ${e.others?`<div class="meta">También: ${esc(e.others)}</div>`:''}
+  <a class="src" href="${esc(e.source)}" target="_blank" rel="noopener">Fuente ↗</a></div></div>`;
+}
+
+// ---- stats
+const withDates = D.bands.filter(b=>bandEvents(b.id).length).length;
+document.getElementById('stats').innerHTML =
+  `<span class="stat"><b>${D.concerts.length}</b>conciertos</span><span class="stat"><b>${D.festivals.length}</b>festivales</span><span class="stat"><b>${withDates}/${D.bands.length}</b>grupos con fechas</span>`;
+document.getElementById('upd').textContent = pd(D.updated).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('srcs').innerHTML = D.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(', ');
+
+// ---- tabs
+document.querySelectorAll('nav.tabs button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b===btn));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===btn.dataset.t));
+  window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
+});
+
+// ---- filters
+let filter = null;
+const chipsEl=document.getElementById('chips');
+function renderChips(){
+  const list=[{id:null,name:'Todos'}, {id:'__fest',name:'Solo festivales'}, ...D.bands.filter(b=>bandEvents(b.id).length)];
+  chipsEl.innerHTML=list.map(b=>`<button class="chip ${filter===b.id?'on':''} ${filter&&filter!==b.id?'dim':''}" data-id="${b.id??''}">${b.color?`<span class="sw" style="background:${b.color}"></span>`:''}${esc(b.name)}</button>`).join('');
+  chipsEl.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ const id=c.dataset.id||null; filter = filter===id?null:id; renderChips(); renderYear(); closePanel();});
+}
+const match = e => !filter || (filter==='__fest' ? e.type==='f' : e.bands.includes(filter));
+
+// ---- year calendar
+const yearEl=document.getElementById('year'); let sel=null;
+function renderYear(){
+  const todayK=key(new Date());
+  yearEl.innerHTML = MES.map((m,mi)=>{
+    const first=new Date(2027,mi,1), days=new Date(2027,mi+1,0).getDate();
+    const off=(first.getDay()+6)%7;
+    let cells=['L','M','X','J','V','S','D'].map(d=>`<div class="dow">${d}</div>`).join('');
+    cells += '<div class="day empty"></div>'.repeat(off);
+    let count=0;
+    for(let d=1; d<=days; d++){
+      const k=`2027-${String(mi+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const evs=(byDay[k]||[]).filter(match);
+      const fest=evs.some(e=>e.type==='f');
+      const conc=evs.filter(e=>e.type==='c');
+      count+=evs.filter(e=>e.date===k).length;
+      const dots=[...new Set(conc.flatMap(e=>e.bands))].slice(0,6).map(id=>`<i style="background:${B[id].color}"></i>`).join('');
+      cells+=`<div class="day ${conc.length?'has':''} ${fest?'fest':''} ${k===todayK?'today':''} ${sel===k?'sel':''}" data-k="${k}" ${evs.length?'tabindex="0"':''}>${d}${dots?`<span class="dots">${dots}</span>`:''}</div>`;
+    }
+    return `<div class="month"><h3>${m}<small>${count? count+' evento'+(count>1?'s':'') : ''}</small></h3><div class="grid7">${cells}</div></div>`;
+  }).join('');
+  yearEl.querySelectorAll('.day.has,.day.fest').forEach(el=>{ el.onclick=()=>openDay(el.dataset.k); el.onkeydown=ev=>{if(ev.key==='Enter')openDay(el.dataset.k)}; });
+}
+const panel=document.getElementById('panel');
+function openDay(k){
+  sel=k; renderYear();
+  const d=pd(k);
+  document.getElementById('ptitle').textContent=`${DIAS[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]}`;
+  document.getElementById('pbody').innerHTML=(byDay[k]||[]).filter(match).map(evRow).join('');
+  panel.classList.add('on'); panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closePanel(){ sel=null; panel.classList.remove('on'); }
+panel.querySelector('.x').onclick=()=>{closePanel();renderYear();};
+
+// ---- bands
+function renderBands(){
+  const sorted=[...D.bands].sort((a,b)=>{const ea=bandEvents(a.id), eb=bandEvents(b.id); if(!!eb.length-!!ea.length) return !!eb.length-!!ea.length; return (ea[0]?.date||'z').localeCompare(eb[0]?.date||'z') || a.name.localeCompare(b.name);});
+  document.getElementById('bands').innerHTML=sorted.map(b=>{
+    const ev=bandEvents(b.id), n=ev[0];
+    return `<article class="bcard" data-id="${b.id}" tabindex="0"><div class="poster">${poster(b)}</div><div class="bbody">
+      <div class="bname">${esc(b.name)}</div><div class="borig">${esc(b.origin)}</div>
+      ${ev.length?`<div class="bcount"><b>${ev.length}</b> fecha${ev.length>1?'s':''} en 2027</div><div class="bnext">Próxima: <b>${pd(n.date).getDate()} ${MESC[pd(n.date).getMonth()]}</b> · ${esc(n.city)}${n.type==='f'?' ('+esc(n.title)+')':''}</div>`:`<div class="bnone">Sin fechas 2027 anunciadas todavía</div>`}
+      ${b.note?`<div class="bnote">${esc(b.note)}</div>`:''}
+    </div></article>`;}).join('');
+  document.querySelectorAll('.bcard').forEach(c=>{c.onclick=()=>openBand(c.dataset.id); c.onkeydown=e=>{if(e.key==='Enter')openBand(c.dataset.id)};});
+}
+const modal=document.getElementById('modal');
+function openBand(id){
+  const b=B[id], ev=bandEvents(id);
+  document.getElementById('mposter').innerHTML=poster(b,true);
+  document.getElementById('mname').textContent=b.name;
+  document.getElementById('morig').textContent=b.origin;
+  document.getElementById('mnote').innerHTML=b.note?`<div class="bnote" style="margin-bottom:10px">${esc(b.note)}</div>`:'';
+  document.getElementById('mevents').innerHTML=ev.length?ev.map(evRow).join(''):'<p class="bnone">Aún no hay fechas de 2027 anunciadas. La guía se revisa cada 2 días.</p>';
+  modal.classList.add('on');
+}
+document.getElementById('mclose').onclick=()=>modal.classList.remove('on');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
+
+// ---- festivals
+document.getElementById('fests').innerHTML=D.festivals.map(f=>{
+  const e={date:f.start,end:f.end};
+  return `<article class="fcard"><h3>${esc(f.name)}</h3><div class="fdate">${esc(fmt(e))} 2027</div>
+  <div class="meta">${esc(f.city)}${f.venue?' · '+esc(f.venue):''}${f.price?' · '+esc(f.price):''}</div>
+  ${f.bands.length?`<div class="ours">${f.bands.map(id=>`<span>${esc(B[id].name)}</span>`).join('')}</div>`:''}
+  <div class="others">${f.bands.length?'Y además: ':''}${esc(f.others)}</div>
+  <a href="${esc(f.source)}" target="_blank" rel="noopener">Fuente ↗</a></article>`;}).join('');
+document.getElementById('pending').innerHTML=D.pending_festivals.map(p=>`<li>${esc(p)}</li>`).join('');
+
+// ---- agenda
+let html='', lastM=-1;
+events.forEach(e=>{ const m=pd(e.date).getMonth(); if(m!==lastM){html+=`<div class="month-head">${MES[m]}</div>`; lastM=m;} html+=evRow(e); });
+document.getElementById('agenda').innerHTML=html;
+
+renderChips(); renderYear(); renderBands();
+</script>
+</body>
+</html>
