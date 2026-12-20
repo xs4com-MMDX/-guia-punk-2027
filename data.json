@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-20",
   "bands": [
     {
       "id": "laura-dsk",
       "name": "Laura Dsk",
       "origin": "Ex-Dskarrila · punk rock",
       "color": "#ff2d55",
-      "note": "Gira conjunta «Hasta que arda todo» con No Konforme.",
+      "note": "Gira conjunta con No Konforme por toda España.",
       "web": "",
       "photo": ""
     },
@@ -69,7 +69,7 @@
       "name": "Sex Pistols",
       "origin": "Londres · feat. Frank Carter",
       "color": "#ec4899",
-      "note": "Su gira «Anarchy in the UK» cierra en diciembre de 2026; aún sin fechas de 2027.",
+      "note": "La gira de diciembre de 2026 es la última con Frank Carter; sin fechas anunciadas para 2027.",
       "web": "https://www.sexpistolsofficial.com",
       "photo": ""
     },
@@ -229,6 +229,21 @@
   ],
   "concerts": [
     {
+      "id": "kop-2027-01-16",
+      "date": "2027-01-16",
+      "bands": [
+        "kop"
+      ],
+      "title": "Purga Fest: Strawberry Hardcore, Yugular, Karne Cruda, KOP y más",
+      "city": "Guadalajara",
+      "venue": "Sala Óxido",
+      "price": "25 € / 30 €",
+      "others": "",
+      "source": "https://conciertos.club/artistas/kop",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
       "date": "2027-01-23",
       "bands": [
         "laura-dsk"
@@ -264,6 +279,36 @@
       "venue": "Razzmatazz 2",
       "price": "15 €",
       "source": "https://conciertos.club/artistas/periferia",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
+      "id": "laura-dsk-2027-01-29",
+      "date": "2027-01-29",
+      "bands": [
+        "laura-dsk"
+      ],
+      "title": "No Konforme + Laura Dsk",
+      "city": "Castellón de la Plana",
+      "venue": "Terra Pub",
+      "price": "16,50 €",
+      "others": "",
+      "source": "https://conciertos.club/artistas/laura-dsk",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
+      "id": "laura-dsk-2027-02-12",
+      "date": "2027-02-12",
+      "bands": [
+        "laura-dsk"
+      ],
+      "title": "No Konforme + Laura Dsk",
+      "city": "Logroño",
+      "venue": "Sala Fundición",
+      "price": "16,50 €",
+      "others": "",
+      "source": "https://conciertos.club/artistas/laura-dsk",
       "tickets": "",
       "tickets_label": ""
     },
@@ -333,6 +378,21 @@
       "tickets_label": "Codetickets"
     },
     {
+      "id": "laura-dsk-2027-03-05",
+      "date": "2027-03-05",
+      "bands": [
+        "laura-dsk"
+      ],
+      "title": "No Konforme + Laura Dsk",
+      "city": "Zaragoza",
+      "venue": "Roze",
+      "price": "16,50 €",
+      "others": "",
+      "source": "https://conciertos.club/artistas/laura-dsk",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
       "date": "2027-03-06",
       "bands": [
         "kop"
@@ -372,6 +432,21 @@
       "tickets_label": "Musikaze"
     },
     {
+      "id": "laura-dsk-2027-03-19",
+      "date": "2027-03-19",
+      "bands": [
+        "laura-dsk"
+      ],
+      "title": "No Konforme + Laura Dsk",
+      "city": "La Lastrilla (Segovia)",
+      "venue": "Octavo Arte",
+      "price": "16,50 €",
+      "others": "",
+      "source": "https://conciertos.club/artistas/laura-dsk",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
       "date": "2027-03-20",
       "bands": [
         "sons-of-aguirre"
@@ -385,6 +460,21 @@
       "tickets_label": "Enterticket"
     },
     {
+      "id": "soziedad-alkoholika-2027-03-20",
+      "date": "2027-03-20",
+      "bands": [
+        "soziedad-alkoholika"
+      ],
+      "title": "Soziedad Alkoholika · Viveiro Tattoo Expo",
+      "city": "Viveiro (Lugo)",
+      "venue": "Sala La Conservera",
+      "price": "",
+      "others": "",
+      "source": "https://soziedadalkoholika.com/conciertos/",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
       "date": "2027-04-02",
       "bands": [
         "lendakaris-muertos"
@@ -396,6 +486,21 @@
       "source": "https://conciertos.club/murcia/conciertos/129662-lendakaris-muertos",
       "tickets": "https://www.compralaentrada.com",
       "tickets_label": "Compralaentrada"
+    },
+    {
+      "id": "laura-dsk-2027-04-10",
+      "date": "2027-04-10",
+      "bands": [
+        "laura-dsk"
+      ],
+      "title": "No Konforme + Laura Dsk",
+      "city": "León",
+      "venue": "Babylon",
+      "price": "16,50 €",
+      "others": "",
+      "source": "https://conciertos.club/artistas/laura-dsk",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "date": "2027-05-14",
@@ -462,11 +567,15 @@
       "end": "2027-01-31",
       "city": "Villena (Alicante)",
       "venue": "Plaza de Toros Cubierta",
-      "price": "desde 29 €",
+      "price": "29 €",
       "bands": [
-        "boikot"
+        "boikot",
+        "el-ultimo-ke-zierre",
+        "non-servium",
+        "periferia",
+        "sons-of-aguirre"
       ],
-      "others": "",
+      "others": "Scila, Envidia Kotxina, Manifa",
       "source": "https://www.taquilla.com/entradas/boikot?t10cityorder=Villena",
       "tickets": "https://www.taquilla.com/entradas/boikot?t10cityorder=Villena",
       "tickets_label": "Taquilla.com",
@@ -493,6 +602,41 @@
       "tickets_label": "Taquilla.com"
     },
     {
+      "id": "esparrago-2027",
+      "name": "Espárrago Festival",
+      "start": "2027-04-03",
+      "end": "2027-04-03",
+      "city": "Huétor Tájar (Granada)",
+      "venue": "Recinto Ferial",
+      "price": "20 €",
+      "bands": [
+        "laura-dsk"
+      ],
+      "others": "Los Estanques y El Canijo de Jerez, Arco, Hamlet, Fausto Taranto, Deaf Devils",
+      "source": "https://conciertos.club/artistas/laura-dsk",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
+      "id": "pintor-rock-durango-2027",
+      "name": "Pintor Rock Durango",
+      "start": "2027-04-17",
+      "end": "2027-04-17",
+      "city": "Durango (Bizkaia)",
+      "venue": "Landako Gunea",
+      "price": "",
+      "bands": [
+        "lendakaris-muertos",
+        "su-ta-gar",
+        "def-con-dos",
+        "periferia"
+      ],
+      "others": "Betagarri, Segis, Kaos Urbano, Manifa, Josetxu Piperrak & The Riber Rock Band y más",
+      "source": "https://conciertos.club/artistas/su-ta-gar",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
       "id": "vina-rock",
       "name": "Viña Rock (30 aniversario)",
       "start": "2027-04-29",
@@ -500,9 +644,11 @@
       "city": "Villarrobledo (Albacete)",
       "venue": "Recinto Viña Rock",
       "price": "abonos desde 30 € (preventa)",
-      "bands": [],
-      "others": "Hard GZ, Dubioza Kolektiv, Rulo y la Contrabanda, Mägo de Oz, Mala Rodríguez… (55 grupos anunciados)",
-      "source": "https://www.laganzua.net/festivales/festival-vina-rock-2027-villarrobledo-1018092",
+      "bands": [
+        "reincidentes"
+      ],
+      "others": "Hard GZ, Dubioza Kolektiv, Rulo y la Contrabanda, Mägo de Oz, Mala Rodríguez, Leo Jiménez, Porretas, Sôber, Benito Kamelas…",
+      "source": "https://www.lahiguera.net/musicalia/noticias/31776.html",
       "tickets": "",
       "tickets_label": ""
     },
@@ -523,6 +669,22 @@
       "source": "https://soziedadalkoholika.com/conciertos/extremusika-caceres/",
       "tickets": "https://tienda.soziedadalkoholika.com/entradas/#extremusika",
       "tickets_label": "Tienda oficial S.A."
+    },
+    {
+      "id": "antioxidante-2027",
+      "name": "Antioxidante",
+      "start": "2027-05-15",
+      "end": "2027-05-15",
+      "city": "Bullas (Murcia)",
+      "venue": "La Almazara Centro Juvenil",
+      "price": "",
+      "bands": [
+        "def-con-dos"
+      ],
+      "others": "Hora Zulú, Medalla, Ave Alcaparra",
+      "source": "https://conciertos.club/artistas/def-con-dos",
+      "tickets": "",
+      "tickets_label": ""
     },
     {
       "id": "bilbo-n-roll",
@@ -549,6 +711,23 @@
       "bands": [],
       "others": "The Interrupters, Reconstruction Tour, Haywire…",
       "source": "https://www.laganzua.net/festivales/barna-n-roll-festival-2027-barcelona-1017634",
+      "tickets": "",
+      "tickets_label": ""
+    },
+    {
+      "id": "iruna-rock-2027",
+      "name": "Iruña Rock",
+      "start": "2027-05-28",
+      "end": "2027-05-29",
+      "city": "Pamplona-Iruña",
+      "venue": "Parque de la Ciudadela",
+      "price": "",
+      "bands": [
+        "sons-of-aguirre",
+        "kaos-etiliko"
+      ],
+      "others": "Scila, Josetxu Piperrak & The Riber Rock Band, Arpaviejas, Hell Beer Boys, The Capaces y más",
+      "source": "https://www.pamplona.es/en/node/79695",
       "tickets": "",
       "tickets_label": ""
     },
@@ -614,11 +793,13 @@
       "start": "2027-07-01",
       "end": "2027-07-04",
       "city": "Barcelona",
-      "venue": "",
+      "venue": "Parc de Can Zam (Santa Coloma de Gramenet)",
       "price": "",
-      "bands": [],
-      "others": "Cartel por anunciar",
-      "source": "https://www.frontstagefestivals.com/festival/rock-fest-barcelona-2027",
+      "bands": [
+        "def-con-dos"
+      ],
+      "others": "Mötley Crüe, Kreator, Tesla, Edguy, Overkill, Destruction, Tarja, Krokus… (más por confirmar)",
+      "source": "https://www.lahiguera.net/musicalia/noticias/31786.html",
       "tickets": "",
       "tickets_label": ""
     },
@@ -635,6 +816,20 @@
       "source": "https://www.dodmagazine.es/festivales/",
       "tickets": "",
       "tickets_label": ""
+    },
+    {
+      "id": "leyendas-2027",
+      "name": "Leyendas del Rock «Unbreakable»",
+      "start": "2027-08-11",
+      "end": "2027-08-14",
+      "city": "Villena (Alicante)",
+      "venue": "Polideportivo Municipal",
+      "price": "",
+      "bands": [],
+      "others": "Mercyful Fate, Halestorm, Knocked Loose, Saxon, Architects, Skillet…",
+      "source": "https://www.lahiguera.net/musicalia/noticias/31790.html",
+      "tickets": "https://www.taquilla.com/entradas/leyendas-del-rock-festival",
+      "tickets_label": "Taquilla.com"
     },
     {
       "id": "aupa-lumbreiras",
@@ -656,7 +851,6 @@
     "The Juergas Rock (Adra)",
     "Pirata Rock (Gandia)",
     "Pirata Madrid (Rivas)",
-    "Pintor Rock (Reus)",
     "Derrame Rock (Adra)",
     "Galleta Rock (Aguilar de Campoo)"
   ],
